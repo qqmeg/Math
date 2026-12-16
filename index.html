@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Обзор задач · Геометрия</title>
+<link rel="stylesheet" href="vendor/katex/katex.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section id="home">
+<header><strong>Геометрия</strong></header>
+<h1>Обзор задач</h1>
+<div id="catalog"></div>
+</section>
+<section id="solution" hidden>
+<header><a class="back" href="#/">← Обзор задач</a><nav aria-label="Способы решения"></nav></header>
+<h1></h1><small id="source"></small>
+<details open><summary>Условие задачи</summary><div id="condition"></div></details>
+<div class="board">
+<div class="panels">
+<div class="panel">
+<div class="panelhead"><span>Модель · вращайте мышью</span><button onclick="reset()">Исходный вид</button></div>
+<svg id="view" role="img" aria-label="Вращаемая модель многогранника" tabindex="0"></svg>
+<div id="parts"></div>
+<div class="mark-control"><button class="marks" onclick="toggleMarks()" aria-pressed="true">Скрыть пометки</button><div class="legend"><span><i></i>Сечение</span><span><i></i>Построение</span></div></div>
+</div>
+<div class="panel">
+<div class="panelhead"><span id="caption"></span></div>
+<svg id="plane" role="img" aria-label="Выносной чертёж в плоскости"></svg>
+<div class="legend" id="note"></div>
+<div class="flat-marks"><button class="marks" onclick="toggleMarks()" aria-pressed="true">Скрыть пометки</button></div>
+</div>
+</div>
+<div class="bar"><span id="status"></span><button id="switch" onclick="flip()">Плоский вид</button><button id="toggle" onclick="toggle()">Скрыть</button><div id="steps"></div></div>
+</div>
+<div class="proofs"></div>
+</section>
+</main>
+<script src="vendor/katex/katex.min.js"></script>
+<script src="geometry.js"></script>
+<script src="tasks/20.js"></script>
+<script src="tasks/21.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
