@@ -23,7 +23,7 @@ details{margin-bottom:16px}
 .panelhead{padding:10px 16px 0;color:var(--green);height:40px}
 .panelhead button,.bar button{font-size:13px;padding:4px 9px}
 .panelhead span{font-weight:650}
-svg{display:block;width:100%;height:clamp(225px,36vh,460px);user-select:none}
+.panel>svg,.card svg{display:block;width:100%;height:clamp(225px,36vh,460px);user-select:none}
 .board,.board *{-webkit-user-select:none;user-select:none}
 #view{touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
 #view:active{cursor:grabbing}
@@ -47,7 +47,7 @@ svg .measure{font-size:15px;font-weight:600;stroke-width:4px}
 .bar button{min-width:30px}
 #switch{display:none}
 .proofs{margin:14px auto;max-width:975px}
-article{padding:20px 30px;margin-bottom:14px;border-radius:9px;border:1px solid var(--green);background:#1b2227;box-shadow:inset 3px 0 var(--green);scroll-margin-top:calc(var(--offset) + 10px)}
+article{padding:20px 30px;margin-bottom:14px;border-radius:9px;border:1px solid var(--green);background:#1b2227;box-shadow:inset 3px 0 var(--green)}
 h2{font-size:22px;line-height:1.25;font-weight:normal;margin:0;flex:1}
 h2 b{font:600 15px system-ui;color:var(--green);margin-right:13px}
 article button{font-size:13px;flex-shrink:0;color:var(--green)}
@@ -74,7 +74,7 @@ body{font-size:16px}.panels{display:block}
 h2{font-size:19px}article .row{align-items:flex-start}
 article button{padding:5px 7px;font-size:12px}
 header button{padding:6px 9px;font-size:13px}nav+nav{margin-left:2px}
-svg{height:clamp(196px,31svh,340px)}
+ .panel>svg{height:clamp(196px,31svh,340px)}
 .legend{padding-bottom:6px}
 }
 @media(max-height:530px){.board{position:relative}article{scroll-margin-top:8px}}
@@ -88,13 +88,16 @@ a{text-decoration:none;color:inherit}
 .method:nth-child(2){color:#a2c8f8;border-color:#36557e}
 .method:hover,.method[aria-current]{color:white;background:#236951}
 .method:nth-child(2):hover,.method:nth-child(2)[aria-current]{background:#214a7b}
-#home h1{margin:42px 0 26px;font-size:clamp(32px,4vw,46px)}
-#catalog{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px}
+#listing h1{margin:24px 0 20px;font-size:clamp(32px,4vw,46px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr));gap:22px}
+.subjects{margin-top:28px}
+.subjects h2{display:flex;justify-content:space-between;align-items:center}
+.subjects h2:after{content:'→';color:var(--green)}
 .card{border:1px solid #364148;border-radius:12px;background:#191f23;padding:24px;display:flex;flex-direction:column}
 .card:hover{border-color:#69797f}
 .card .open{flex:1;display:block}
 .card b{font:normal 23px Georgia;color:#e4eaea}
-.card svg{height:clamp(190px,27vh,270px);margin:14px auto 20px}
+.card svg{height:clamp(190px,27vh,270px);margin:-5px auto 0}
 .card h2{font-size:clamp(22px,2vw,29px);text-wrap:balance}
 .card .row{border-bottom:1px solid #313b40;padding-bottom:14px}
 .card small{text-align:right}
@@ -102,16 +105,47 @@ a{text-decoration:none;color:inherit}
 #view,#plane{background:#191f23}
 #condition{max-width:1020px}
 @media(min-width:740px) and (max-width:979px){
- #catalog{grid-template-columns:1fr 1fr;gap:14px}
+ .grid{grid-template-columns:1fr 1fr;gap:14px}
  .card{padding:17px}
  .card b{white-space:nowrap}
 }
 @media(max-width:690px){
- #home h1{margin:23px 0 16px}
+ #listing h1{margin:18px 0 14px}
  .card{padding:16px}
  .method{padding:7px 9px;font-size:13px}
  #solution header{gap:6px}
  .back{font-size:13px}
  #steps{display:flex;gap:3px}
  .bar button{padding:5px 6px;font-size:12px;min-width:24px}
+}
+#given,.algebra details,.algebra .panels,.algebra #switch,.algebra #toggle{display:none}
+.algebra #given{display:grid;grid-template-columns:1.35fr 1fr;background:#191f23;border:1px solid #37434a;border-radius:10px}
+#given>div{min-width:0;padding:15px 22px;text-align:center;align-content:center}
+#given>div+div{border-left:1px solid #37434a}
+#given strong{display:block;color:var(--green);font:600 14px system-ui;margin-bottom:8px}
+#given .katex-display{margin:0}
+#equation{white-space:pre-line}
+#equation>.katex:only-child{font-size:1.25em}
+.algebra .board,.algebra .board *{-webkit-user-select:text;user-select:text}
+.algebra .board,.algebra .proofs{max-width:975px;margin:12px auto}
+.algebra .bar>span{display:block}
+.algebra .answer{flex-wrap:wrap;gap:14px 24px;padding:18px 24px;margin-top:22px;line-height:1.55}
+.answer>div{max-width:100%;overflow:auto;padding:3px}
+.algebra .answer .katex{font-size:1.36em}
+/* KaTeX sets rule widths inline; give headers and column dividers equal weight. */
+.algebra .answer .katex-hline{border-bottom:2px solid currentColor!important}
+.algebra .answer .vertical-separator{border-right:2px solid currentColor!important}
+.algebra .answer .katex-hdashline{border-bottom:1px solid color-mix(in srgb,currentColor 26%,transparent)!important}
+.plot{max-width:510px;margin:12px auto;background:#191f23;border-radius:8px;padding:6px 12px}
+.plot svg{width:100%;display:block}
+.plot label{display:flex;gap:15px;align-items:center;padding:4px 10px 10px;color:var(--orange)}
+.plot output{min-width:76px}
+.plot input{flex:1;min-width:0;accent-color:var(--orange)}
+@media(max-width:690px){
+ .algebra #given{grid-template-columns:1fr}
+ #given>div{padding:10px;font-size:15px}
+ #given>div+div{border-left:none;border-top:1px solid #37434a}
+ .algebra .board{position:static}
+ .algebra .answer{padding:14px 12px;font-size:clamp(11px,3.4vw,15px)}
+ .algebra .katex-display{font-size:clamp(12px,3.7vw,16px)}
 }

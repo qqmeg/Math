@@ -1,5 +1,8 @@
 const pointName=k=>scene.names?.[k]||('abcd'.includes(k)?k.toUpperCase()+'₁':k)
-function draw(){render(false);render(true);document.documentElement.style.setProperty('--offset',$('.board').offsetHeight+'px')}
+function draw(){
+ if(!scene)return
+ render(false);render(true)
+}
 function reset(){[az,el]=scene.rotation;draw()}
 function highlight(line){
  focusLine=focusLine===line?'':line
@@ -9,20 +12,23 @@ function highlight(line){
  draw()
 }
 function flip(){const flat=$('.board').classList.toggle('flat');$('#switch').textContent=flat?'3D-модель':'Плоский вид';draw()}
-function select(i,showModel=false){
+function select(i){
  const top=window.scrollY
  step=i;visible=true;focusLine=''
+ const articles=$$('.proofs article')
+ articles.forEach((article,j)=>{article.hidden=i!==j})
+ $('#status').textContent=`Шаг ${i+1} из ${articles.length}`
+ $$('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
+ if(scene)showConstruction(i)
+ if(window.scrollY!==top)window.scrollTo({top,behavior:'instant'})
+}
+function showConstruction(i){
  const segments=chains(scene.parts?.[i]||'')
  $('#parts').innerHTML=segments.length?'Выделить '+segments.map(line=>`<button data-line="${line}" aria-pressed="false" onclick="highlight('${line}')">${[...line].map(pointName).join('')}</button>`).join(' '):''
- if(showModel&&$('.board').classList.contains('flat'))flip()
  $('#caption').textContent=scene.plans[i][0];$('#note').textContent=scene.plans[i][1]
- $('#status').textContent=`Шаг ${i+1} из ${scene.plans.length}`
  $('#toggle').textContent='Скрыть построение'
- $$('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
- $$('.proofs article').forEach((article,j)=>{article.hidden=i!==j})
  $(`#s${i} button`).textContent='Скрыть'
  draw()
- if(window.scrollY!==top)window.scrollTo({top,behavior:'instant'})
 }
 function toggle(){
  visible=!visible
@@ -66,7 +72,14 @@ function parseSteps(source){
   const body=lines.filter(Boolean).map(line=>{
    if(line.startsWith('=\\deduce'))return `<div class="deduction">${math(line.slice(1),true)}</div>`
    if(line.startsWith('='))return math(line.slice(1),true)
-   if(line.startsWith('!'))return `<div class="answer">Ответ ${math(line.slice(1))}</div>`
+    if(line.startsWith('!')){
+     const answer=line.slice(1)
+     const formula=answer.startsWith(String.raw`\begin{array}`)
+      ?String.raw`{\def\arraystretch{1.55}`+answer+'}'
+      :answer
+     return `<div class="answer">Ответ <div>${math(formula)}</div></div>`
+    }
+   if(line==='@')return '<div class="plot"></div>'
    return `<p>${inline(line)}</p>`
   }).join('')
   return [inline(title),body]
@@ -75,54 +88,80 @@ function parseSteps(source){
 function methods(problem,active=-1){
  return problem.solutions.map((_,i)=>{
   const current=i===active?'aria-current="page"':''
-  return `<a class="method" ${current} href="#/${problem.id}/${i+1}">Способ ${['I','II','III','IV'][i]||i+1}</a>`
+  return `<a class="method" ${current} href="#/${problem.path}/${i+1}">Способ ${['I','II','III','IV'][i]||i+1}</a>`
  }).join('')
 }
-function overview(){
+const subjects={stereo:'Стереометрия',algebra:'Алгебра'}
+function cover(problem,svg){
+ if(problem.plot)return graph(svg,problem.plot)
+ scene=problem.scene(0)
+ ;[az,el]=scene.previewRotation||scene.rotation
+ render(false,svg)
+}
+function overview(section){
  const list=$('#catalog')
- if(list.childElementCount)return
+ list.replaceChildren()
  for(const problem of catalog.values()){
+   if(problem.section!==section)continue
   const card=document.createElement('div')
   card.className='card'
-  card.innerHTML=`<a class="open" href="#/${problem.id}/1">
+   card.innerHTML=`<a class="open" href="#/${problem.path}/1">
     <div class="row"><b>№ ${problem.id}</b><small>${problem.source}</small></div>
     <svg aria-hidden="true"></svg><h2>${problem.title}</h2>
    </a><div class="links">${methods(problem)}</div>`
   list.append(card)
-  scene=problem.scene(0)
-  ;[az,el]=scene.previewRotation||scene.rotation
-  render(false,card.querySelector('svg'))
+   cover(problem,card.querySelector('svg'))
  }
 }
 let currentProblem
 function route(){
- const [,id,variant]=location.hash.split('/')
- const problem=catalog.get(id)
+ let [,section,id,variant]=location.hash.split('/')
+ if(catalog.has(`stereo/${section}`))[section,id,variant]=['stereo',section,id]
+ const subject=Object.hasOwn(subjects,section)?subjects[section]:null
+ const problem=catalog.get(`${section}/${id}`)
  const sameProblem=problem&&problem===currentProblem
  currentProblem=problem
- $('#home').hidden=!!problem
+ $('#home').hidden=!!subject
+ $('#listing').hidden=!subject||!!problem
  $('#solution').hidden=!problem
+ document.body.classList.toggle('algebra',section==='algebra')
  if(!problem){
-  document.title='Обзор задач · Геометрия'
+  document.title=subject?`${subject} · Обзор задач`:'Обзор задач · Математика'
   document.body.classList.remove('blue')
-  overview()
+  if(subject){
+   $('#listing h1').textContent=subject
+   overview(section)
+  }else{
+   cover(catalog.get('stereo/20'),$('.subjects a:first-child svg'))
+   cover(catalog.get('algebra/18'),$('.subjects a:last-child svg'))
+  }
  }else{
   const method=problem.solutions[variant-1]?variant-1:0
   const title=`№ ${id}. ${problem.title}`
-  document.title=`${title} · Геометрия`
+  document.title=`${title} · ${subject}`
+  $('#solution .back').href=`#/${section}`
+  $('#solution .back').textContent=`← ${subject}`
   document.body.classList.toggle('blue',method===1)
   $('#solution h1').textContent=title
   $('#source').textContent=problem.source
-  $('#condition').innerHTML=inline(problem.question)
   $('nav').innerHTML=methods(problem,method)
   const data=parseSteps(problem.solutions[method])
-  scene=problem.scene(method)
-  if(data.length!==scene.plans.length)throw Error(`${title}: число шагов и чертежей не совпадает`)
-  $('.proofs').innerHTML=data.map(([heading,body],i)=>`<article id="s${i}"><div class="row"><h2><b>${String(i+1).padStart(2,'0')}</b>${heading}</h2><button onclick="step===${i}&&visible?toggle():select(${i},true)"></button></div>${body}</article>`).join('')
+  scene=problem.scene?.(method)
+  if(scene){
+   $('#condition').innerHTML=inline(problem.question)
+   if(data.length!==scene.plans.length)throw Error(`${title}: число шагов и чертежей не совпадает`)
+   ;[az,el]=scene.rotation
+  }else{
+   $('#equation').innerHTML=inline(problem.question)
+   $('#domain').innerHTML=math(problem.domain,true)
+   data.unshift(...parseSteps(problem.first))
+  }
+  const control=scene?'<button onclick="toggle()">Скрыть</button>':''
+  $('.proofs').innerHTML=data.map(([heading,body],i)=>`<article hidden id="s${i}"><div class="row"><h2><b>${String(i+1).padStart(2,'0')}</b>${heading}</h2>${control}</div>${body}</article>`).join('')
+  for(const plot of $$('.plot'))showGraph(plot,problem.plot)
   $('#steps').innerHTML=data.map((_,i)=>`<button aria-label="Шаг ${i+1}" onclick="select(${i})">${i+1}</button>`).join(' ')
   $('.board').classList.remove('flat')
   $('#switch').textContent='Плоский вид'
-  ;[az,el]=scene.rotation
   select(sameProblem?Math.min(step,data.length-1):0)
  }
  scrollTo(0,0)

@@ -6,7 +6,11 @@ const foot=(a,b,c)=>at(b,c,dot(sub(a,b),sub(c,b))/dot(sub(c,b),sub(c,b)))
 const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
 const ink='#d2dce3',muted='#809099',orange='#f2ac6c',green='var(--green)'
 const catalog=new Map()
-function register(problem){catalog.set(problem.id,problem)}
+function register(problem){
+ problem.section=problem.scene?'stereo':'algebra'
+ problem.path=`${problem.section}/${problem.id}`
+ catalog.set(problem.path,problem)
+}
 let scene,step=0,visible=true,az,el,focusLine=''
 // A construction layer contains filled polygons, solid and dashed chains, then labels.
 const layer=(fill='',solid='',dash='',labels='',right='',angles=[])=>({fill,solid,dash,labels,right,angles})
