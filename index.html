@@ -1,77 +1,113 @@
 <!doctype html>
 <html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Обзор задач · Математика</title>
-<link rel="stylesheet" href="vendor/katex/katex.min.css">
-<link rel="stylesheet" href="style.css">
-</head>
-<body>
-<main>
-<section id="home">
-<header><h1>Обзор задач</h1></header>
-<div class="grid subjects">
-<a class="card" href="#/stereo"><svg aria-hidden="true"></svg><h2>Стереометрия</h2></a>
-<a class="card" href="#/algebra"><svg aria-hidden="true"></svg><h2>Алгебра</h2></a>
-</div>
-</section>
-<section id="subject" hidden>
-<header><a class="back" href="#/">← Обзор задач</a></header>
-<h1></h1>
-<div id="collections"></div>
-</section>
-<section id="listing" hidden>
-<header><a class="back" href="#/"></a><div id="downloads"></div></header>
-<h1></h1>
-<nav id="variants" aria-label="Варианты работы"></nav>
-<div id="catalog" class="grid"></div>
-</section>
-<section id="solution" hidden>
-<header><a class="back" href="#/">← Обзор задач</a><nav aria-label="Способы решения"></nav><div id="solution-downloads"></div></header>
-<h1></h1><small id="source"></small>
-<details open><summary>Условие задачи</summary><div id="condition"></div></details>
-<div class="board">
-<div id="given">
-<div><strong>Условие задачи</strong><div id="equation"></div></div>
-<div><strong>Ограничения</strong><div id="restrictions" aria-live="polite"></div></div>
-</div>
-<div class="panels">
-<div class="panel">
-<div class="panelhead"><span>Модель · вращайте мышью</span><button onclick="reset()">Исходный вид</button></div>
-<svg id="view" role="img" aria-label="Вращаемая модель многогранника" tabindex="0"></svg>
-<div id="parts"></div>
-<div class="mark-control"><button class="marks" onclick="toggleMarks()" aria-pressed="true">Скрыть пометки</button><div class="legend"><span><i></i>Сечение</span><span><i></i>Построение</span></div></div>
-</div>
-<div class="panel">
-<div class="panelhead"><span id="caption"></span></div>
-<svg id="plane" role="img" aria-label="Выносной чертёж в плоскости"></svg>
-<div class="legend" id="note"></div>
-<div class="flat-marks"><button class="marks" onclick="toggleMarks()" aria-pressed="true">Скрыть пометки</button></div>
-</div>
-</div>
-<div class="bar"><span id="status"></span><button id="switch" onclick="flip()">Плоский вид</button><button id="toggle" onclick="toggle()">Скрыть</button><div id="steps"></div></div>
-</div>
-<div class="proofs"></div>
-</section>
-</main>
-<script src="vendor/katex/katex.min.js"></script>
-<script src="catalog.js"></script>
-<script src="geometry.js"></script>
-<script src="algebra.js"></script>
-<script src="stereometry/sheets/18/20.js"></script>
-<script src="stereometry/sheets/18/21.js"></script>
-<script src="algebra/sheets/8/17.js"></script>
-<script src="algebra/sheets/8/18.js"></script>
-<script src="algebra/sheets/8/19.js"></script>
-<script src="algebra/sheets/8/20.js"></script>
-<script src="algebra/sheets/8/21.js"></script>
-<script src="algebra/sheets/8/22.js"></script>
-<script src="algebra/sheets/8/23.js"></script>
-<script src="algebra/sheets/8/24.js"></script>
-<script src="algebra/sheets/8/25.js"></script>
-<script src="algebra/tests/5/3.js"></script>
-<script src="algebra/tests/5/4.js"></script>
-<script src="app.js"></script>
-</body>
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Обзор задач · Математика</title>
+    <link rel="stylesheet" href="vendor/katex/katex.min.css">
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <main>
+      <section id="home">
+        <header><h1>Обзор задач</h1></header>
+        <div class="grid subjects">
+          <a class="card" href="#/stereo"
+            ><svg aria-hidden="true"></svg>
+            <h2>Стереометрия</h2></a
+          >
+          <a class="card" href="#/algebra"
+            ><svg aria-hidden="true"></svg>
+            <h2>Алгебра</h2></a
+          >
+        </div>
+      </section>
+      <section id="subject" hidden>
+        <header><a class="back" href="#/">← Обзор задач</a></header>
+        <h1></h1>
+        <div id="collections"></div>
+      </section>
+      <section id="listing" hidden>
+        <header>
+          <a class="back" href="#/"></a>
+          <div id="downloads"></div>
+        </header>
+        <h1></h1>
+        <nav id="variants" aria-label="Варианты работы"></nav>
+        <div id="catalog" class="grid"></div>
+      </section>
+      <section id="solution" hidden>
+        <header>
+          <a class="back" href="#/">← Обзор задач</a>
+          <nav aria-label="Способы решения"></nav>
+          <div id="solution-downloads"></div>
+        </header>
+        <h1></h1>
+        <small id="source"></small>
+        <details open>
+          <summary>Условие задачи</summary>
+          <div id="condition"></div>
+        </details>
+        <div class="board">
+          <div id="given">
+            <div>
+              <strong>Условие задачи</strong>
+              <div id="equation"></div>
+            </div>
+            <div>
+              <strong>Ограничения</strong>
+              <div id="restrictions" aria-live="polite"></div>
+            </div>
+          </div>
+          <div class="panels">
+            <div class="panel">
+              <div class="panelhead">
+                <span>Модель · вращайте мышью</span><button onclick="reset()">Исходный вид</button>
+              </div>
+              <svg id="view" role="img" aria-label="Вращаемая модель многогранника" tabindex="0"></svg>
+              <div id="parts"></div>
+              <div class="mark-control">
+                <button class="marks" onclick="toggleMarks()" aria-pressed="true">Скрыть пометки</button>
+                <div class="legend">
+                  <span><i></i>Сечение</span><span><i></i>Построение</span>
+                </div>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panelhead"><span id="caption"></span></div>
+              <svg id="plane" role="img" aria-label="Выносной чертёж в плоскости"></svg>
+              <div class="legend" id="note"></div>
+              <div class="flat-marks">
+                <button class="marks" onclick="toggleMarks()" aria-pressed="true">Скрыть пометки</button>
+              </div>
+            </div>
+          </div>
+          <div class="bar">
+            <span id="status"></span><button id="switch" onclick="flip()">Плоский вид</button
+            ><button id="toggle" onclick="toggle()">Скрыть</button>
+            <div id="steps"></div>
+          </div>
+        </div>
+        <div class="proofs"></div>
+      </section>
+    </main>
+    <script src="vendor/katex/katex.min.js"></script>
+    <script src="catalog.js"></script>
+    <script src="geometry.js"></script>
+    <script src="algebra.js"></script>
+    <script src="stereometry/sheets/18/20.js"></script>
+    <script src="stereometry/sheets/18/21.js"></script>
+    <script src="algebra/sheets/8/17.js"></script>
+    <script src="algebra/sheets/8/18.js"></script>
+    <script src="algebra/sheets/8/19.js"></script>
+    <script src="algebra/sheets/8/20.js"></script>
+    <script src="algebra/sheets/8/21.js"></script>
+    <script src="algebra/sheets/8/22.js"></script>
+    <script src="algebra/sheets/8/23.js"></script>
+    <script src="algebra/sheets/8/24.js"></script>
+    <script src="algebra/sheets/8/25.js"></script>
+    <script src="algebra/tests/5/3.js"></script>
+    <script src="algebra/tests/5/4.js"></script>
+    <script src="app.js"></script>
+  </body>
 </html>

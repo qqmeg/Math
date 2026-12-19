@@ -1,13 +1,27 @@
 {
-const answer=String.raw`!\begin{array}{c|l}a&x\\\hline a\le0\ \text{или}\ a=1&\varnothing\\\hdashline 0<a\le3,\ a\ne1&-a-3\\\hdashline a>3&-a-3,\ a\end{array}`
-algebraSheet8({
- id:'17',title:'Равенство логарифмов',source:'Уравнение с параметром',
- question:String.raw`$\displaystyle\log_a(x^2-3a)=\log_a(a^2-3x)$`,
- plot:{bounds:[-9,6,-9,40],vertex:[-1.5,-2.25],factor:1,axis:true,level:28,
-  guides:[-7,4],points:[[-7,'−7',0,-10],[4,'4',0,-10],[-1.5,'−1,5',-25,20]],
-  description:'Парабола y = x² + 3x при a = 4. Уровень 28 пересекает её в точках с абсциссами −7 и 4.'},
- solutions:[
- String.raw`# Разложение на множители
+  const answer = String.raw`!\begin{array}{c|l}a&x\\\hline a\le0\ \text{или}\ a=1&\varnothing\\\hdashline 0<a\le3,\ a\ne1&-a-3\\\hdashline a>3&-a-3,\ a\end{array}`
+  algebraSheet8({
+    id: '17',
+    title: 'Равенство логарифмов',
+    source: 'Уравнение с параметром',
+    question: String.raw`$\displaystyle\log_a(x^2-3a)=\log_a(a^2-3x)$`,
+    plot: {
+      bounds: [-9, 6, -9, 40],
+      vertex: [-1.5, -2.25],
+      factor: 1,
+      axis: true,
+      level: 28,
+      guides: [-7, 4],
+      points: [
+        [-7, '−7', 0, -10],
+        [4, '4', 0, -10],
+        [-1.5, '−1,5', -25, 20]
+      ],
+      description:
+        'Парабола y = x² + 3x при a = 4. Уровень 28 пересекает её в точках с абсциссами −7 и 4.'
+    },
+    solutions: [
+      String.raw`# Разложение на множители
 ?a>0,\quad a\ne1
 При допустимом основании логарифм строго монотонен. Найдём кандидатов из равенства аргументов:
 =x^2-3a=a^2-3x
@@ -22,7 +36,7 @@ algebraSheet8({
 ~+>a 0 3
 При $a>0$ остаётся $a>3$.
 ${answer}`,
- String.raw`# Симметрия корней
+      String.raw`# Симметрия корней
 ?a>0,\quad a\ne1
 Приравняем аргументы и перенесём линейные члены:
 =x^2+3x=a^2+3a
@@ -39,6 +53,6 @@ ${answer}`,
 ~+>a 0 3
 С учётом $a>0$ получаем $a>3$.
 ${answer}`
- ]
-})
+    ]
+  })
 }

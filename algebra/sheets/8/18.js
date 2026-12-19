@@ -1,5 +1,5 @@
 {
-const roots=String.raw`=x^2-x+a=0,\quad D=1-4a.
+  const roots = String.raw`=x^2-x+a=0,\quad D=1-4a.
 При $a\le\frac14$:
 =x_1=\frac{1-\sqrt{1-4a}}2,\quad x_2=\frac{1+\sqrt{1-4a}}2.
 Сравним корни с границей ОДЗ $x=a$. Поскольку $x_1\le x_2$, достаточно проверить $x_1$. Подставим его в уравнение:
@@ -7,25 +7,40 @@ const roots=String.raw`=x^2-x+a=0,\quad D=1-4a.
 При $a\ne0$ ноль не может быть корнем: подстановка $x=0$ даёт $a=0$. Значит, $x_1^2>0$ и
 =a<a+x_1^2=x_1\le x_2.
 При $a=0$ получаем $x_1=0=a$, $x_2=1$. Обе точки исключены по ОДЗ.`
-const positive=String.raw`При $0<a<\frac14$:
+  const positive = String.raw`При $0<a<\frac14$:
 =x^2-x+a=(x-x_1)(x-x_2)>0.
 ~+> x_1 x_2
 При $a=\frac14$:
 =\left(x-\frac12\right)^2>0.
 ~+> *\frac12`
-const answer=String.raw`# Пересечение с ОДЗ
+  const answer = String.raw`# Пересечение с ОДЗ
 =x\in(a,+\infty)\setminus\{-1,0,1\}.
 При $-2<a<0$ пересекаем $(-1,x_1)$ с $x>a$: до $a=-1$ включительно левая граница равна $-1$, затем — $a$. Точки $x_1,x_2$ не включаем: неравенство строгое.
 =x_1=\frac{1-\sqrt{1-4a}}2,\qquad x_2=\frac{1+\sqrt{1-4a}}2.
 !\begin{array}{c|l}a&x\\\hline a<-2&(x_1,-1)\cup(1,x_2)\\\hdashline a=-2&(1,2)\\\hdashline -2<a\le-1&(-1,x_1)\cup(1,x_2)\\\hdashline -1<a<0&(a,x_1)\cup(1,x_2)\\\hdashline 0<a\le\frac14&(a,x_1)\cup(x_2,1)\\\hdashline \frac14<a<1&(a,1)\\\hdashline a=0\ \text{или}\ a\ge1&\varnothing\end{array}`
-algebraSheet8({
- id:'18',title:'Логарифм с основанием x²',source:'Неравенство с параметром',
- question:String.raw`$\displaystyle\log_{x^2}(x-a)>1$`,
- plot:{bounds:[-1.55,2.55,-2.9,1],vertex:[.5,.25],factor:-1,level:-1,slider:[-2.4,.6,.05],
-  guides:[-1,2],points:[[-1,'(−1; −2)',0,21],[2,'(2; −2)',0,21],[0,'0',-12,17],[1,'1',9,17],[.5,'(½; ¼)',10,-12]],
-  description:'Пересечения параболы y = x − x² с горизонталью y = a'},
- solutions:[
- String.raw`# Сравнение аргументов
+  algebraSheet8({
+    id: '18',
+    title: 'Логарифм с основанием x²',
+    source: 'Неравенство с параметром',
+    question: String.raw`$\displaystyle\log_{x^2}(x-a)>1$`,
+    plot: {
+      bounds: [-1.55, 2.55, -2.9, 1],
+      vertex: [.5, .25],
+      factor: -1,
+      level: -1,
+      slider: [-2.4, .6, .05],
+      guides: [-1, 2],
+      points: [
+        [-1, '(−1; −2)', 0, 21],
+        [2, '(2; −2)', 0, 21],
+        [0, '0', -12, 17],
+        [1, '1', 9, 17],
+        [.5, '(½; ¼)', 10, -12]
+      ],
+      description: 'Пересечения параболы y = x − x² с горизонталью y = a'
+    },
+    solutions: [
+      String.raw`# Сравнение аргументов
 ?x\notin\{-1,0,1\},\quad x>a
 =1=\log_{x^2}x^2.
 =x^2-1>0.
@@ -48,7 +63,7 @@ ${positive}
 =\tfrac14<a<1:\quad D<0\implies x\in(a,1).
 При $a=0$ на $(0,1)$ имеем $x^2-x<0$. При $a\ge1$ промежуток пуст.
 ${answer}`,
- String.raw`# Рационализация
+      String.raw`# Рационализация
 =\log_{x^2}(x-a)-1=\frac{\ln(x-a)-\ln x^2}{\ln x^2}.
 Так как $\ln$ возрастает, знак числителя совпадает со знаком $x-a-x^2$, а знак знаменателя — со знаком $x^2-1$.
 &\dfrac{x-a-x^2}{x^2-1}>0|x>a,\quad x\notin\{-1,0,1\}
@@ -74,6 +89,6 @@ ${positive}
 =x\in(a,x_1)\cup(x_2,1).
 При $a>\frac14$ числитель всюду положителен. Остаётся $a<x<1$, что возможно только при $a<1$.
 ${answer}`
- ]
-})
+    ]
+  })
 }

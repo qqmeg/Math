@@ -1,5 +1,5 @@
 {
-const start=String.raw`# Подстановка $y=-1$
+  const start = String.raw`# Подстановка $y=-1$
 ?x>0,\quad x\ne1
 =\lg(x+y+1)=\lg x
 =\iff x+y+1=x\iff y=-1.
@@ -9,21 +9,32 @@ const start=String.raw`# Подстановка $y=-1$
 ~->=a 1 6
 =1\le a\le6.
 При $a=1$ остаётся запрещённое $x=1$, при $a=6$ — единственное $x=6$.`
-const answer=String.raw`# Исключение точки $x=1$
+  const answer = String.raw`# Исключение точки $x=1$
 При $1<a<6$ больший корень больше $1$. Меньший может совпасть с запрещённой точкой:
 =(1-a)^2=(6-a)(a-1)
 =\iff(a-1)(2a-7)=0\iff a=\frac72\quad(a>1).
 =a=\tfrac72:\quad x_1=1,\quad x_2=6.
 Остаётся $(6,-1)$. При $y=-1$ первый аргумент равен $x>0$.
 !a\in[\tfrac32,2]\cup\{\tfrac72,6\}`
-algebraSheet8({
- id:'24',title:'Единственная точка пересечения',source:'МГТУ, 2001 · В74, № 6',
- question:String.raw`Найдите все $a$, при которых система
+  algebraSheet8({
+    id: '24',
+    title: 'Единственная точка пересечения',
+    source: 'МГТУ, 2001 · В74, № 6',
+    question: String.raw`Найдите все $a$, при которых система
 $\displaystyle\begin{cases}\dfrac{\lg(x+y+1)}{\lg x}=1,\\(x-a)^2+(y+a-5)(y+a)=0\end{cases}$
 имеет единственное решение.`,
- plot:comparison([-2,9,-8,3],x=>(x-3.5)**2-6.25,()=>0,[[1,'1',-12,-12,true],[6,'6',12,-12]],'При a = 7/2 корень x = 1 исключён, остаётся x = 6'),
- solutions:[
- String.raw`${start}
+    plot: comparison(
+      [-2, 9, -8, 3],
+      x => (x - 3.5) ** 2 - 6.25,
+      () => 0,
+      [
+        [1, '1', -12, -12, true],
+        [6, '6', 12, -12]
+      ],
+      'При a = 7/2 корень x = 1 исключён, остаётся x = 6'
+    ),
+    solutions: [
+      String.raw`${start}
 # Два различных корня
 При $1<a<6$:
 =x_1=a-\sqrt{(6-a)(a-1)},
@@ -36,7 +47,7 @@ $\displaystyle\begin{cases}\dfrac{\lg(x+y+1)}{\lg x}=1,\\(x-a)^2+(y+a-5)(y+a)=0\
 ~+<=a \frac32 2
 =a\in[\tfrac32,2].
 ${answer}`,
- String.raw`# Сечение окружности прямой $y=-1$
+      String.raw`# Сечение окружности прямой $y=-1$
 ?x>0,\quad x\ne1
 =\lg(x+y+1)=\lg x\iff y=-1.
 Выделим квадрат во втором уравнении:
@@ -53,6 +64,6 @@ ${answer}`,
 ~+<=a \frac32 2
 =a\in[\tfrac32,2].
 ${answer}`
- ]
-})
+    ]
+  })
 }

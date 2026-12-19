@@ -12,12 +12,13 @@ const collectionTypes = {
 const collections = new Map()
 const presentationCollections = new Set(['algebra/tests/5', 'stereo/sheets/18', 'algebra/sheets/8'])
 
-function presentationPath({subject, type, number}, method, {variant, id} = {}) {
+function presentationPath({ subject, type, number }, method, { variant, id } = {}) {
   const name = subject === 'stereo' ? 'stereometry' : subject
   const work = type === 'tests' ? `SR${number}` : number
-  const task = variant ? `-${variant}` : subject === 'stereo' && id ? `-№${id}` : ''
+  const task = variant ? `-${variant}`
+    : subject === 'stereo' && id ? `-№${id}` : ''
   const folder = type === 'tests' ? `${name}-${work}` : `${name}-sheet${number}`
-  return `presentations/${method+1} approach/${folder}/${name}-${work}${task}.pdf`
+  return `presentations/${method + 1} approach/${folder}/${name}-${work}${task}.pdf`
 }
 
 function defineCollection(subject, type, number, title) {
@@ -40,16 +41,26 @@ function defineCollection(subject, type, number, title) {
   }
 }
 
-const stereoSheet18 = defineCollection('stereo', 'sheets', 18, 'Теорема о площади ортогональной проекции фигуры на плоскость')
+const stereoSheet18 = defineCollection(
+  'stereo',
+  'sheets',
+  18,
+  'Теорема о площади ортогональной проекции фигуры на плоскость'
+)
 const algebraSheet8 = defineCollection('algebra', 'sheets', 8, 'Логарифмические параметры-2')
-const algebraTest5 = defineCollection('algebra', 'tests', 5, 'Логарифмические и показательные неравенства')
+const algebraTest5 = defineCollection(
+  'algebra',
+  'tests',
+  5,
+  'Логарифмические и показательные неравенства'
+)
 
 function resolvePage(hash) {
   let [, subjectId, type, number, id, methodNumber, testMethod] = hash.split('/')
   // Bookmarks from before the catalog: #/20/1 and #/algebra/20/2.
   if (/^\d+$/.test(subjectId)) [subjectId, type, number] = ['stereo', subjectId, type]
   if (/^\d+$/.test(type)) {
-    ;[type, number, id, methodNumber] = ['sheets', subjectId === 'stereo' ? '18' : '8', type, number]
+    ; [type, number, id, methodNumber] = ['sheets', subjectId === 'stereo' ? '18' : '8', type, number]
   }
   const subject = subjects.get(subjectId)
   const collection = collections.get(`${subjectId}/${type}/${number}`)

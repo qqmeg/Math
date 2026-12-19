@@ -1,27 +1,127 @@
-@page { margin: 0 }
-body { print-color-adjust: exact; -webkit-print-color-adjust: exact; font: 20px/1.35 Georgia, serif }
-.sheet { width:480px; padding:18px 20px 22px; --construction:var(--green); --measure:var(--ink); --hidden-measure:#809099 }
-.sheet h1 { display:flex; align-items:center; justify-content:space-between; margin:0 0 12px; font-size:26px }
-.sheet small { font-size:15px; color:var(--green) }
-.question { padding:12px 8px; background:#191f23; border-radius:8px; white-space:pre-line }
-.question>.katex:has(.mtable) { display:inline-block; width:100%; text-align:center; margin:5px auto }
-.question:has(>.katex:only-child) { text-align:center; white-space:nowrap }
-.sheet>svg { display:block; width:100%; height:230px; background:#191f23; margin-top:14px }
-.sheet #view { height:280px }
-.sheet h2 { font-size:22px; color:var(--green); margin:16px 0 6px }
-.sheet p { margin:7px 0 }
-.sheet .katex-display { margin:7px 0; padding:2px 0; overflow:visible }
-.sheet .guard { display:flex; align-items:center; gap:12px; color:var(--green); border-left:2px solid; padding-left:10px; font-size:18px; margin:9px 0 }
-.sheet .guard strong { font:600 16px system-ui }
-.sheet .guard .katex-display { margin:0; min-width:0 }
-.sheet .snake { max-width:365px; margin:5px auto 8px; padding-bottom:24px }
-.sheet .snake:has(.mfrac) { padding-bottom:44px }
-.sheet .snake>span { font-size:16px }
-.sheet .rational { flex-direction:row; margin:9px 0; gap:10px }
-.sheet .rational .katex-display { margin:0 }
-.sheet .answer { font-size:17px; padding:9px 10px; gap:10px; margin-top:12px }
-.sheet .answer>div { min-width:0; white-space:nowrap }
-.sheet .answer:has(.mtable) { flex-direction:column; padding:10px 6px; gap:3px }
-.sheet .answer .katex-hline { border-bottom:2px solid currentColor!important }
-.sheet .answer .vertical-separator { border-right:2px solid currentColor!important }
-.sheet .answer .katex-hdashline { border-bottom:1px solid color-mix(in srgb,currentColor 26%,transparent)!important }
+@page {
+  margin: 0;
+}
+body {
+  print-color-adjust: exact;
+  -webkit-print-color-adjust: exact;
+  font:
+    20px/1.35 Georgia,
+    serif;
+}
+.sheet {
+  width: 480px;
+  padding: 18px 20px 22px;
+  --construction: var(--green);
+  --measure: var(--ink);
+  --hidden-measure: #809099;
+}
+.sheet h1 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 0 0 12px;
+  font-size: 26px;
+}
+.sheet small {
+  font-size: 15px;
+  color: var(--green);
+}
+.question {
+  padding: 12px 8px;
+  background: #191f23;
+  border-radius: 8px;
+  white-space: pre-line;
+}
+.question > .katex:has(.mtable) {
+  display: inline-block;
+  width: 100%;
+  text-align: center;
+  margin: 5px auto;
+}
+.question:has(> .katex:only-child) {
+  text-align: center;
+  white-space: nowrap;
+}
+.sheet > svg {
+  display: block;
+  width: 100%;
+  height: 230px;
+  background: #191f23;
+  margin-top: 14px;
+}
+.sheet #view {
+  height: 280px;
+}
+.sheet h2 {
+  font-size: 22px;
+  color: var(--green);
+  margin: 16px 0 6px;
+}
+.sheet p {
+  margin: 7px 0;
+}
+.sheet .katex-display {
+  margin: 7px 0;
+  padding: 2px 0;
+  overflow: visible;
+}
+.sheet .guard {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--green);
+  border-left: 2px solid;
+  padding-left: 10px;
+  font-size: 18px;
+  margin: 9px 0;
+}
+.sheet .guard strong {
+  font: 600 16px system-ui;
+}
+.sheet .guard .katex-display {
+  margin: 0;
+  min-width: 0;
+}
+.sheet .snake {
+  max-width: 365px;
+  margin: 5px auto 8px;
+  padding-bottom: 24px;
+}
+.sheet .snake:has(.mfrac) {
+  padding-bottom: 44px;
+}
+.sheet .snake > span {
+  font-size: 16px;
+}
+.sheet .rational {
+  flex-direction: row;
+  margin: 9px 0;
+  gap: 10px;
+}
+.sheet .rational .katex-display {
+  margin: 0;
+}
+.sheet .answer {
+  font-size: 17px;
+  padding: 9px 10px;
+  gap: 10px;
+  margin-top: 12px;
+}
+.sheet .answer > div {
+  min-width: 0;
+  white-space: nowrap;
+}
+.sheet .answer:has(.mtable) {
+  flex-direction: column;
+  padding: 10px 6px;
+  gap: 3px;
+}
+.sheet .answer .katex-hline {
+  border-bottom: 2px solid currentColor !important;
+}
+.sheet .answer .vertical-separator {
+  border-right: 2px solid currentColor !important;
+}
+.sheet .answer .katex-hdashline {
+  border-bottom: 1px solid color-mix(in srgb, currentColor 26%, transparent) !important;
+}

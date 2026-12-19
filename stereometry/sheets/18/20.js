@@ -1,53 +1,125 @@
 stereoSheet18({
- id: '20',
- title: 'Сечение прямоугольного параллелепипеда',
- source: 'МГТУ, 2000 · В133, № 7',
- question: String.raw`В прямоугольном параллелепипеде $ABCDA_1B_1C_1D_1$ плоскость $\alpha$ проходит через $AC_1$ параллельно $BD$ и наклонена к основанию под углом $60^\circ$. Расстояние от $BD$ до $\alpha$ равно $l$, угол между $AC_1$ и $BD$ равен $30^\circ$. Найдите площадь сечения.`,
- scene(method){
- // Unit of length: distance between BD and the parallel trace through A.
- const u=Math.sqrt(26-4*Math.sqrt(39)),v=Math.sqrt(52-u*u),h=2*Math.sqrt(3)
- const A=[u,0,0],B=[0,0,0],C=[0,v,0],D=add(A,C),b=[0,0,h],a=add(A,b),c=add(C,b),d=add(D,b)
- const O=at(B,D),E=at(A,c),M=at(B,b),N=at(D,d)
- const P=foot(A,B,D),Q=add(P,M),R=foot(P,A,Q),T=add(A,sub(O,P)),H=foot(O,T,E)
- const points={A,B,C,D,a,b,c,d,O,E,M,N,P,Q,R,T,H}
- const names=method?{M:'K',N:'L',E:'I'}:{}
- const faces=['ABCD','abcd','ABba','BCcb','CDdc','DAad']
- const edges='ABCDA abcda Aa Bb Cc Dd'
- const cut='AMcN'
- const frame=layer('','BDdbB MN OE','Bd bD','BDbdMNEO')
- const start=['Диагональная плоскость BDD₁B₁','Середины вертикальных рёбер','BDb',layer('BDdb','BD MN Ac OE','AC','OE'),frame]
- const angle=method?['Разрез APQ','PR = l   ·   PQ = BB₁ / 2','APQ',layer('APQ','BD MN APQA PR','', 'PQR'),layer('APQ','APQA PR','','APQR','APQ PRA',[['PAQ','60°']])]:
- ['Разрез OTE','OH = l   ·   OE = CC₁ / 2','TOE',layer('TOE','BD AT TOET OH','AC','TOEH'),layer('TOE','TOET OH','','TOEH','TOE OHT',[['OTE','60°']])]
- const diag=method?['Плоскость сечения · треугольник AQI','AQ ⟂ QI   ·   QI = PO','QEA',layer('AQE','AQE EA PO PQ OE','AC','QOPE'),layer('AQE','AQEA','','AQE','AQE',[['AEQ','30°']])]:
- ['Плоскость сечения · треугольник ATE','AT ∥ MN   ·   TE ⟂ MN','ATE',layer('ATE','ATEA Ac MN','Cc AC','ET'),layer('ATE','ATEA','','ATE','ATE',[['TAE','30°']])]
- const base=method?layer('ABD CBD','ABCDA BD AC AP','','ABCDOP','APD'):layer('ABD CBD','ABCDA BD OT AT','AC','ABCDOT','ATO')
- const parts=method?['Ac MN BD OE','AP PQ AQ PR','AQ QE PO OE','AP BD AC']:['Ac MN OE BD','OT TE OH OE','AT TE AE MN','OT AT BD AC']
- const plans=[start,angle,diag,['Основание ABCD','Проекция сечения — прямоугольник ABCD','BCA',
- layer('ABCD',method?'BD AP AC':'BD AT TO','BM DN Cc',method?'PO':'OT'),base]]
+  id: '20',
+  title: 'Сечение прямоугольного параллелепипеда',
+  source: 'МГТУ, 2000 · В133, № 7',
+  question: String.raw`В прямоугольном параллелепипеде $ABCDA_1B_1C_1D_1$ плоскость $\alpha$ проходит через $AC_1$ параллельно $BD$ и наклонена к основанию под углом $60^\circ$. Расстояние от $BD$ до $\alpha$ равно $l$, угол между $AC_1$ и $BD$ равен $30^\circ$. Найдите площадь сечения.`,
+  scene(method) {
+    // Unit of length: distance between BD and the parallel trace through A.
+    const u = Math.sqrt(26 - 4 * Math.sqrt(39)),
+      v = Math.sqrt(52 - u * u),
+      h = 2 * Math.sqrt(3)
+    const A = [u, 0, 0],
+      B = [0, 0, 0],
+      C = [0, v, 0],
+      D = add(A, C),
+      b = [0, 0, h],
+      a = add(A, b),
+      c = add(C, b),
+      d = add(D, b)
+    const O = at(B, D),
+      E = at(A, c),
+      M = at(B, b),
+      N = at(D, d)
+    const P = foot(A, B, D),
+      Q = add(P, M),
+      R = foot(P, A, Q),
+      T = add(A, sub(O, P)),
+      H = foot(O, T, E)
+    const points = { A, B, C, D, a, b, c, d, O, E, M, N, P, Q, R, T, H }
+    const names = method ? { M: 'K', N: 'L', E: 'I' } : {}
+    const faces = ['ABCD', 'abcd', 'ABba', 'BCcb', 'CDdc', 'DAad']
+    const edges = 'ABCDA abcda Aa Bb Cc Dd'
+    const cut = 'AMcN'
+    const frame = layer('', 'BDdbB MN OE', 'Bd bD', 'BDbdMNEO')
+    const start = [
+      'Диагональная плоскость BDD₁B₁',
+      'Середины вертикальных рёбер',
+      'BDb',
+      layer('BDdb', 'BD MN Ac OE', 'AC', 'OE'),
+      frame
+    ]
+    const angle = method
+      ? [
+          'Разрез APQ',
+          'PR = l   ·   PQ = BB₁ / 2',
+          'APQ',
+          layer('APQ', 'BD MN APQA PR', '', 'PQR'),
+          layer('APQ', 'APQA PR', '', 'APQR', 'APQ PRA', [['PAQ', '60°']])
+        ]
+      : [
+          'Разрез OTE',
+          'OH = l   ·   OE = CC₁ / 2',
+          'TOE',
+          layer('TOE', 'BD AT TOET OH', 'AC', 'TOEH'),
+          layer('TOE', 'TOET OH', '', 'TOEH', 'TOE OHT', [['OTE', '60°']])
+        ]
+    const diag = method
+      ? [
+          'Плоскость сечения · треугольник AQI',
+          'AQ ⟂ QI   ·   QI = PO',
+          'QEA',
+          layer('AQE', 'AQE EA PO PQ OE', 'AC', 'QOPE'),
+          layer('AQE', 'AQEA', '', 'AQE', 'AQE', [['AEQ', '30°']])
+        ]
+      : [
+          'Плоскость сечения · треугольник ATE',
+          'AT ∥ MN   ·   TE ⟂ MN',
+          'ATE',
+          layer('ATE', 'ATEA Ac MN', 'Cc AC', 'ET'),
+          layer('ATE', 'ATEA', '', 'ATE', 'ATE', [['TAE', '30°']])
+        ]
+    const base = method
+      ? layer('ABD CBD', 'ABCDA BD AC AP', '', 'ABCDOP', 'APD')
+      : layer('ABD CBD', 'ABCDA BD OT AT', 'AC', 'ABCDOT', 'ATO')
+    const parts = method
+      ? ['Ac MN BD OE', 'AP PQ AQ PR', 'AQ QE PO OE', 'AP BD AC']
+      : ['Ac MN OE BD', 'OT TE OH OE', 'AT TE AE MN', 'OT AT BD AC']
+    const plans = [
+      start,
+      angle,
+      diag,
+      [
+        'Основание ABCD',
+        'Проекция сечения — прямоугольник ABCD',
+        'BCA',
+        layer('ABCD', method ? 'BD AP AC' : 'BD AT TO', 'BM DN Cc', method ? 'PO' : 'OT'),
+        base
+      ]
+    ]
 
- return {
-  points,names,faces,edges,cut,parts,plans,
-  rotation:[.9,-.56], stretch:[1.62,1,.73], diagonal:'Ac',
-  annotations(step,flat,visible){
-   const groups=[],lengths={}
-  if(!flat||step===0)groups.push('BM Mb','DN Nd')
-  if((flat||visible)&&step===0)groups.push('ME EN')
-  if((flat||visible)&&step===3){
-   groups.push('BO OD')
-   if(flat||method)groups.push('AO OC')
-  }
-  if(flat||visible){
-   if(step===1)Object.assign(lengths,method?{PR:'ℓ',PQ:'2ℓ'}:{OH:'ℓ',OE:'2ℓ'})
-   if(step===2)Object.assign(lengths,method?{QE:'4ℓ',AQ:'4ℓ/√3'}:{TE:'4ℓ/√3',AE:'8ℓ/√3'})
-   if(step===3)lengths[method?'AP':'OT']='2ℓ/√3'
-  }
+    return {
+      points,
+      names,
+      faces,
+      edges,
+      cut,
+      parts,
+      plans,
+      rotation: [.9, -.56],
+      stretch: [1.62, 1, .73],
+      diagonal: 'Ac',
+      annotations(step, flat, visible) {
+        const groups = [],
+          lengths = {}
+        if (!flat || step === 0) groups.push('BM Mb', 'DN Nd')
+        if ((flat || visible) && step === 0) groups.push('ME EN')
+        if ((flat || visible) && step === 3) {
+          groups.push('BO OD')
+          if (flat || method) groups.push('AO OC')
+        }
+        if (flat || visible) {
+          if (step === 1) Object.assign(lengths, method ? { PR: 'ℓ', PQ: '2ℓ' } : { OH: 'ℓ', OE: '2ℓ' })
+          if (step === 2)
+            Object.assign(lengths, method ? { QE: '4ℓ', AQ: '4ℓ/√3' } : { TE: '4ℓ/√3', AE: '8ℓ/√3' })
+          if (step === 3) lengths[method ? 'AP' : 'OT'] = '2ℓ/√3'
+        }
 
-   return {groups,lengths}
-  }
- }
- },
- solutions: [
- String.raw`# Построение сечения
+        return { groups, lengths }
+      }
+    }
+  },
+  solutions: [
+    String.raw`# Построение сечения
 Пусть $O=AC\cap BD$, а $E$ — середина $AC_1$. В треугольнике $ACC_1$ отрезок $OE$ — средняя линия. Значит, $OE\parallel CC_1$ и $OE=CC_1/2$.
 Так как $O\in BD$ и $OE\parallel BB_1$, точка $E$ лежит в плоскости $(BDD_1)$. Обозначим линию пересечения $\alpha$ и $(BDD_1)$ через $MN$, где $M\in BB_1$, $N\in DD_1$.
 =\deduce{&BD\subset(BDD_1)\\&BD\parallel\alpha\\&\alpha\cap(BDD_1)=MN}{\parallel}{MN\parallel BD.}
@@ -72,7 +144,7 @@ stereoSheet18({
 По теореме о площади ортогональной проекции $S_{\rm пр}=S\cos\varphi$.
 =S=\frac{S_{ABCD}}{\cos60^\circ}.
 !\displaystyle\frac{16\sqrt{13}}3\,l^2`,
- String.raw`# Сечение по серединам рёбер
+    String.raw`# Сечение по серединам рёбер
 Отметим середины $K$ и $L$ рёбер $BB_1$ и $DD_1$. В прямоугольнике $BDD_1B_1$ имеем $KL\parallel BD$, $KL=BD$.
 Пусть $O=AC\cap BD$, $I$ — середина $KL$. В прямоугольнике $BDLK$ имеем $OI\parallel BK$ и $OI=BK$. Поэтому $I$ — середина $BD_1$ в прямоугольнике $BDD_1B_1$ (это его центр). По свойству диагоналей параллелепипеда $I$ — также середина $AC_1$.
 Так как $I\in\alpha$ и $BD\parallel\alpha$, прямая через $I$, параллельная $BD$, лежит в $\alpha$. Это и есть $KL$.
@@ -96,5 +168,5 @@ stereoSheet18({
 По теореме о площади ортогональной проекции делим эту площадь на косинус угла между плоскостями:
 =S=\frac{S_{\rm пр}}{\cos60^\circ}=2S_{\rm пр}.
 !\displaystyle\frac{16\sqrt{13}}3\,l^2`
- ]
+  ]
 })

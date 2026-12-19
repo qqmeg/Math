@@ -1,13 +1,25 @@
 {
-const answer=String.raw`!\begin{array}{c|l}p&x\\\hline p>0&(-\infty,p/2)\\\hdashline -2<p<0&[1-\sqrt{-2p},\,p+1)\\\hdashline p\le-2\ \text{или}\ p=0&\varnothing\end{array}`
-algebraSheet8({
- id:'19',title:'Переменное основание',source:'Неравенство с параметром',
- question:String.raw`$\displaystyle\log_{p-x+1}(p^2-2px)\le2$`,
- plot:{bounds:[-1.65,3.65,-.8,5],vertex:[1,0],factor:1,level:1,
-  guides:[2],points:[[1,'1',0,21],[0,'(0; 1)',-32,-10],[2,'(2; 1)',32,-10]],
-  description:'При p = −½ парабола y = (x − 1)² пересекает уровень 1 при x = 0 и x = 2'},
- solutions:[
- String.raw`# Когда основание больше единицы?
+  const answer = String.raw`!\begin{array}{c|l}p&x\\\hline p>0&(-\infty,p/2)\\\hdashline -2<p<0&[1-\sqrt{-2p},\,p+1)\\\hdashline p\le-2\ \text{или}\ p=0&\varnothing\end{array}`
+  algebraSheet8({
+    id: '19',
+    title: 'Переменное основание',
+    source: 'Неравенство с параметром',
+    question: String.raw`$\displaystyle\log_{p-x+1}(p^2-2px)\le2$`,
+    plot: {
+      bounds: [-1.65, 3.65, -.8, 5],
+      vertex: [1, 0],
+      factor: 1,
+      level: 1,
+      guides: [2],
+      points: [
+        [1, '1', 0, 21],
+        [0, '(0; 1)', -32, -10],
+        [2, '(2; 1)', 32, -10]
+      ],
+      description: 'При p = −½ парабола y = (x − 1)² пересекает уровень 1 при x = 0 и x = 2'
+    },
+    solutions: [
+      String.raw`# Когда основание больше единицы?
 ?p(p-2x)>0
 Чтобы выбрать знак сравнения, выясним, с какой стороны от $p$ лежит $x$. Аргумент $p(p-2x)$ должен быть положителен. При $p=0$ это невозможно.
 =p-x+1>1\iff p-x>0.
@@ -36,7 +48,7 @@ algebraSheet8({
 ~+<p -2 0
 =\frac p2<1-\sqrt{-2p}<p+1.
 ${answer}`,
- String.raw`# Рационализация
+      String.raw`# Рационализация
 =\frac{\ln(p^2-2px)-\ln\big((p-x+1)^2\big)}{\ln(p-x+1)}\le0.
 Логарифм возрастает, поэтому в числителе сравниваем аргументы, а в знаменателе — основание с единицей.
 &\dfrac{p^2-2px-(p-x+1)^2}{p-x}\le0|x<p+1,\quad x\ne p|p(p-2x)>0
@@ -57,6 +69,6 @@ ${answer}`,
 =p+\sqrt{-2p}=\sqrt{-2p}\left(1-\frac{\sqrt{-2p}}2\right)>0.
 =\frac p2<1-\sqrt{-2p}<p+1.
 ${answer}`
- ]
-})
+    ]
+  })
 }

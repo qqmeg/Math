@@ -1,59 +1,119 @@
 stereoSheet18({
- id: '21',
- title: 'Сечение треугольной пирамиды',
- source: '«ШвБ», 2020–2021 · финал, № 5',
- question: String.raw`В основании пирамиды $SABC$ лежит прямоугольный треугольник $ABC$, $AB=2$, $BC=6$, $\angle ABC=90^\circ$. Высота $SD$ опущена в точку $D$, симметричную $B$ относительно середины $AC$. На ребре $SB$ отмечена точка $M$, $SM=2MB$. Плоскость $\alpha$ проходит через $D$ параллельно $AC$ и $AM$. Расстояние от $B$ до $\alpha$ равно $\sqrt{14}$. Найдите площадь сечения.`,
- scene(method){
- const B=[0,0,0],A=[2,0,0],C=[0,6,0],D=add(A,C),S=[2,6,3*Math.sqrt(14)]
- const O=at(B,D),M=at(B,S,1/3),N=at(B,S,2/3),K=at(A,S),L=at(C,S)
- const U=at(A,D),V=at(C,D),W=at(B,D,2/3),J=at(O,D)
- const F=foot(B,A,C),P=mul(F,2),H=add(mul(P,35/36),[0,0,Math.sqrt(14)/6]),Z=mul(H,.5)
- const points={A,B,C,D,S,O,M,N,K,L,U,V,W,J,F,P,H,Z}
- const names=method?{O:'I',N:'R',K:'P',L:'Q',U:'X',V:'Y',W:'G',P:'T'}:{}
- const edges='ABCA SA SB SC'
- const faces=['ABC','SAB','SAC','SBC']
- const cut='KNL'
- const first=['Диагональная плоскость SBD',method?'IM ∥ DR   ·   BR = 2BM':'OM ∥ DN   ·   BN = 2BM','BDS',
- layer('ACM','AC AM MC OM DN BD','AD DC','OM'),layer('BOM','BSDB OM DN','','BSDOMN','BDS')]
- const project=['Плоскость основания',method?'Медианы CX, AY и DI':'UV ∥ AC   ·   W лежит на BD','ACD',
- layer('UVW','UVWU BD '+(method?'AV CU':'AC'),'KU LV NW AD DC','UVWO'),
- layer('UVW','ACDA BD UVWU '+(method?'AV CU':''),'ABC','ABCDUVWO')]
- const normal=method?['Нормальный разрез BTH','FZ ∥ TH   ·   BZ = BH / 2','BZF',layer('ACM BFZ','AC AM MC BPHB FZ DP','OM','FZPH'),layer('BFZ','BPHB FZ','','BFZPH','BZF BHP',[['BFZ','φ']])]:
- ['Нормальный разрез BPH','BH = √14   ·   BP = 12 / √10','BHP',layer('BPH DKN','DP BPHB DN','AD DC','PH'),layer('BPH','BPHB','','BPH','BHP',[['BPH','φ']])]
- const area=method?['Треугольник DAC','△ GXY ∼ △ GCA   ·   коэффициент 1/2','ACD',
- layer('WAC UVW','AV CU OD UVWU','AD DC KU LV NW','UVWO'),layer('WAC UVW','ACDA AV CU OD UVWU','','ACDUVWO')]:
- ['Треугольник DAC','BJ = ¾ BD   ·   BW = ⅔ BD','ACD',
- layer('UVW','AC BD UVWU','AD DC','UVWOJ'),layer('UVW','ACDA BD UVWU','ABC','ABCDUVWJO')]
- const plans=method?[first,normal,project,area]:[first,project,area,normal]
- const parts=method?['OM DN KN LN','BF BZ FZ PH BH AC','CU AV OW UV','WC WA UV WO']:['OM DN KN AM','KL UV NW BW','UV WJ BD AC','BH BP PH DP']
+  id: '21',
+  title: 'Сечение треугольной пирамиды',
+  source: '«ШвБ», 2020–2021 · финал, № 5',
+  question: String.raw`В основании пирамиды $SABC$ лежит прямоугольный треугольник $ABC$, $AB=2$, $BC=6$, $\angle ABC=90^\circ$. Высота $SD$ опущена в точку $D$, симметричную $B$ относительно середины $AC$. На ребре $SB$ отмечена точка $M$, $SM=2MB$. Плоскость $\alpha$ проходит через $D$ параллельно $AC$ и $AM$. Расстояние от $B$ до $\alpha$ равно $\sqrt{14}$. Найдите площадь сечения.`,
+  scene(method) {
+    const B = [0, 0, 0],
+      A = [2, 0, 0],
+      C = [0, 6, 0],
+      D = add(A, C),
+      S = [2, 6, 3 * Math.sqrt(14)]
+    const O = at(B, D),
+      M = at(B, S, 1 / 3),
+      N = at(B, S, 2 / 3),
+      K = at(A, S),
+      L = at(C, S)
+    const U = at(A, D),
+      V = at(C, D),
+      W = at(B, D, 2 / 3),
+      J = at(O, D)
+    const F = foot(B, A, C),
+      P = mul(F, 2),
+      H = add(mul(P, 35 / 36), [0, 0, Math.sqrt(14) / 6]),
+      Z = mul(H, .5)
+    const points = { A, B, C, D, S, O, M, N, K, L, U, V, W, J, F, P, H, Z }
+    const names = method ? { O: 'I', N: 'R', K: 'P', L: 'Q', U: 'X', V: 'Y', W: 'G', P: 'T' } : {}
+    const edges = 'ABCA SA SB SC'
+    const faces = ['ABC', 'SAB', 'SAC', 'SBC']
+    const cut = 'KNL'
+    const first = [
+      'Диагональная плоскость SBD',
+      method ? 'IM ∥ DR   ·   BR = 2BM' : 'OM ∥ DN   ·   BN = 2BM',
+      'BDS',
+      layer('ACM', 'AC AM MC OM DN BD', 'AD DC', 'OM'),
+      layer('BOM', 'BSDB OM DN', '', 'BSDOMN', 'BDS')
+    ]
+    const project = [
+      'Плоскость основания',
+      method ? 'Медианы CX, AY и DI' : 'UV ∥ AC   ·   W лежит на BD',
+      'ACD',
+      layer('UVW', 'UVWU BD ' + (method ? 'AV CU' : 'AC'), 'KU LV NW AD DC', 'UVWO'),
+      layer('UVW', 'ACDA BD UVWU ' + (method ? 'AV CU' : ''), 'ABC', 'ABCDUVWO')
+    ]
+    const normal = method
+      ? [
+          'Нормальный разрез BTH',
+          'FZ ∥ TH   ·   BZ = BH / 2',
+          'BZF',
+          layer('ACM BFZ', 'AC AM MC BPHB FZ DP', 'OM', 'FZPH'),
+          layer('BFZ', 'BPHB FZ', '', 'BFZPH', 'BZF BHP', [['BFZ', 'φ']])
+        ]
+      : [
+          'Нормальный разрез BPH',
+          'BH = √14   ·   BP = 12 / √10',
+          'BHP',
+          layer('BPH DKN', 'DP BPHB DN', 'AD DC', 'PH'),
+          layer('BPH', 'BPHB', '', 'BPH', 'BHP', [['BPH', 'φ']])
+        ]
+    const area = method
+      ? [
+          'Треугольник DAC',
+          '△ GXY ∼ △ GCA   ·   коэффициент 1/2',
+          'ACD',
+          layer('WAC UVW', 'AV CU OD UVWU', 'AD DC KU LV NW', 'UVWO'),
+          layer('WAC UVW', 'ACDA AV CU OD UVWU', '', 'ACDUVWO')
+        ]
+      : [
+          'Треугольник DAC',
+          'BJ = ¾ BD   ·   BW = ⅔ BD',
+          'ACD',
+          layer('UVW', 'AC BD UVWU', 'AD DC', 'UVWOJ'),
+          layer('UVW', 'ACDA BD UVWU', 'ABC', 'ABCDUVWJO')
+        ]
+    const plans = method ? [first, normal, project, area] : [first, project, area, normal]
+    const parts = method
+      ? ['OM DN KN LN', 'BF BZ FZ PH BH AC', 'CU AV OW UV', 'WC WA UV WO']
+      : ['OM DN KN AM', 'KL UV NW BW', 'UV WJ BD AC', 'BH BP PH DP']
 
- return {
-  points,names,faces,edges,cut,parts,plans,
-  rotation:[1.68,-.92], auxiliary:'SD AD DC AM', extraLabels:'DM', projection:'UVW', outside:{AB:'S',BC:'S'},
-  annotations(step,flat,visible){
-   const groups=[],lengths={}
-  const normal=step===(method?1:3)
-  if(!flat)groups.push('SK KA','SL LC')
-  if(flat&&step===0)groups.push('BO OD')
-  if(!flat||step===0){
-   groups[2]='BM MN NS'
-  }
-  if(!normal&&step!==0&&flat){
-   groups.push('AU UD','CV VD')
-   lengths.UV='√10'
-  }
-  if(!flat||(!normal&&step!==0))Object.assign(lengths,{AB:'2',BC:'6'})
-  if(normal&&(flat||visible)){
-   Object.assign(lengths,method?{BZ:'√14/2'}:{BH:'√14'})
-   if(flat)lengths[method?'BF':'BP']=method?'6/√10':'12/√10'
-  }
+    return {
+      points,
+      names,
+      faces,
+      edges,
+      cut,
+      parts,
+      plans,
+      rotation: [1.68, -.92],
+      auxiliary: 'SD AD DC AM',
+      extraLabels: 'DM',
+      projection: 'UVW',
+      outside: { AB: 'S', BC: 'S' },
+      annotations(step, flat, visible) {
+        const groups = [],
+          lengths = {}
+        const normal = step === (method ? 1 : 3)
+        if (!flat) groups.push('SK KA', 'SL LC')
+        if (flat && step === 0) groups.push('BO OD')
+        if (!flat || step === 0) {
+          groups[2] = 'BM MN NS'
+        }
+        if (!normal && step !== 0 && flat) {
+          groups.push('AU UD', 'CV VD')
+          lengths.UV = '√10'
+        }
+        if (!flat || (!normal && step !== 0)) Object.assign(lengths, { AB: '2', BC: '6' })
+        if (normal && (flat || visible)) {
+          Object.assign(lengths, method ? { BZ: '√14/2' } : { BH: '√14' })
+          if (flat) lengths[method ? 'BF' : 'BP'] = method ? '6/√10' : '12/√10'
+        }
 
-   return {groups,lengths,ratio:flat&&step===0?['B','M','S','x','2x']:null}
-  }
- }
- },
- solutions: [
- String.raw`# Построение сечения в плоскостях $SBD$ и $SAB$
+        return { groups, lengths, ratio: flat && step === 0 ? ['B', 'M', 'S', 'x', '2x'] : null }
+      }
+    }
+  },
+  solutions: [
+    String.raw`# Построение сечения в плоскостях $SBD$ и $SAB$
 Пусть $O$ — середина $AC$. По условию $O$ — также середина $BD$. Тогда $ABCD$ — параллелограмм с прямым углом, то есть прямоугольник. Точка $D$ лежит вне основания пирамиды.
 По условию $AC\parallel\alpha$ и $AM\parallel\alpha$. Через $D$ проведём прямую, параллельную $AC$, и опустим на неё перпендикуляр $BP$. Тогда $DP$ — след $\alpha$ на основании. В $\alpha$ проведём также $DY\parallel AM$. Применим признак параллельности плоскостей:
 =\deduce{&AC,AM\subset(ACM)\\&AC\cap AM=A\\&AC\parallel DP\\&AM\parallel DY\\&DP,DY\subset\alpha}{\parallel}{(ACM)\parallel\alpha.}
@@ -82,7 +142,7 @@ stereoSheet18({
 По теореме о площади ортогональной проекции:
 =S_{KNL}=\frac{S_{UVW}}{\cos\varphi}=\frac{1/2}{1/6}.
 !3`,
- String.raw`# Две параллельные плоскости
+    String.raw`# Две параллельные плоскости
 Пусть $I$ — середина $AC$. Так как $BI=ID$, диагонали четырёхугольника $ABCD$ делятся пополам. Угол $B$ прямой, значит, $ABCD$ — прямоугольник.
 Отметим середины $P,Q,R$ отрезков $SA,SC,SM$ соответственно. Из $SM=2MB$ следует $MR=MB$. В $\triangle BDR$ точки $I$ и $M$ — середины двух сторон, поэтому $IM\parallel DR$.
 По теореме о средней линии в треугольниках $SAC$ и $SAM$ получаем $PQ\parallel AC$ и $PR\parallel AM$. Применим признак параллельности плоскостей:
@@ -112,5 +172,5 @@ stereoSheet18({
 По теореме о площади ортогональной проекции:
 =S_{PQR}=\frac{S_{GXY}}{\cos\varphi}=\frac{1/2}{1/6}.
 !3`
- ]
+  ]
 })

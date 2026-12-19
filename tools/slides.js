@@ -1,33 +1,34 @@
 // One continuous, content-sized page per task. Reuse the site's SVG and TeX.
 async function prepareSlide(path, method) {
-  const {problem, collection} = resolvePage(`#/${path}/${method+1}`)
-  const steps = parseSteps(problem.solutions[method], {inlineRestrictions:true})
+  const { problem, collection } = resolvePage(`#/${path}/${method + 1}`)
+  const steps = parseSteps(problem.solutions[method], { inlineRestrictions: true })
   scene = problem.scene?.(method)
   document.body.classList.toggle('blue', method === 1)
   document.body.innerHTML = `<section class="sheet">
-    <h1>№ ${problem.id} <small>${problem.variant ? `Вариант ${problem.variant} · ` : !scene ? `${collection.label} · ` : ''}Способ ${method ? 'II' : 'I'}</small></h1>
+    <h1>№ ${problem.id} <small>${problem.variant ? `Вариант ${problem.variant} · `
+      : !scene ? `${collection.label} · ` : ''}Способ ${method ? 'II' : 'I'}</small></h1>
     <div class="question">${inline(problem.question)}</div>
     ${scene ? '<svg id="view"></svg>' : ''}
   </section>`
   const sheet = $('.sheet')
   if (scene) {
-    ;[az,el] = scene.rotation
+    ; [az, el] = scene.rotation
     step = 0
     visible = true
     focusLine = ''
     render(false)
   }
-  for (const [i,[heading,body]] of steps.entries()) {
+  for (const [i, [heading, body]] of steps.entries()) {
     if (scene) {
       step = i
-      sheet.insertAdjacentHTML('beforeend','<svg id="plane"></svg>')
+      sheet.insertAdjacentHTML('beforeend', '<svg id="plane"></svg>')
       render(true)
       $('#plane').removeAttribute('id')
     }
-    sheet.insertAdjacentHTML('beforeend',`<h2>${heading}</h2>${body}`)
+    sheet.insertAdjacentHTML('beforeend', `<h2>${heading}</h2>${body}`)
   }
   for (const plot of $$('.plot')) {
-    showGraph(plot,problem.plot)
+    showGraph(plot, problem.plot)
     plot.querySelector('input')?.remove()
   }
   await document.fonts.ready
