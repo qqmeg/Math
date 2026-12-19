@@ -1,0 +1,61 @@
+// A problem number is unique only within its sheet or independent work.
+const subjects = new Map([
+  ['stereo', { title: 'Стереометрия', groups: ['sheets'], cover: 'sheets/18/20' }],
+  ['algebra', { title: 'Алгебра', groups: ['sheets', 'tests'], cover: 'sheets/8/18' }]
+])
+
+const collectionTypes = {
+  sheets: { heading: 'Листки', label: 'Листок' },
+  tests: { heading: 'Самостоятельные работы', label: 'С. р.' }
+}
+
+const collections = new Map()
+const presentationCollections = new Set(['algebra/tests/5', 'stereo/sheets/18', 'algebra/sheets/8'])
+
+function presentationPath({subject, type, number}, method, {variant, id} = {}) {
+  const name = subject === 'stereo' ? 'stereometry' : subject
+  const work = type === 'tests' ? `SR${number}` : number
+  const task = variant ? `-${variant}` : subject === 'stereo' && id ? `-№${id}` : ''
+  const folder = type === 'tests' ? `${name}-${work}` : `${name}-sheet${number}`
+  return `presentations/${method+1} approach/${folder}/${name}-${work}${task}.pdf`
+}
+
+function defineCollection(subject, type, number, title) {
+  const path = `${subject}/${type}/${number}`
+  if (!subjects.get(subject)?.groups.includes(type) || collections.has(path)) {
+    throw new Error(`Проверьте раздел и номер работы: ${path}`)
+  }
+  const label = `${collectionTypes[type].label} № ${number}`
+  const problems = new Map()
+  const variants = new Map()
+  collections.set(path, { subject, type, number, title, label, path, problems, variants })
+
+  return function addProblem(problem, variant) {
+    const id = String(problem.id)
+    const key = variant ? `${variant}/${id}` : id
+    if (problems.has(key)) throw new Error(`${label}: повтор задачи № ${key}`)
+    if (problem.solutions.length !== 2) throw new Error(`${label}, № ${id}: нужны два способа решения`)
+    if (variant) variants.set(String(variant), `${path}/${variant}`)
+    problems.set(key, { ...problem, id, variant: variant && String(variant), path: `${path}/${key}` })
+  }
+}
+
+const stereoSheet18 = defineCollection('stereo', 'sheets', 18, 'Теорема о площади ортогональной проекции фигуры на плоскость')
+const algebraSheet8 = defineCollection('algebra', 'sheets', 8, 'Логарифмические параметры-2')
+const algebraTest5 = defineCollection('algebra', 'tests', 5, 'Логарифмические и показательные неравенства')
+
+function resolvePage(hash) {
+  let [, subjectId, type, number, id, methodNumber, testMethod] = hash.split('/')
+  // Bookmarks from before the catalog: #/20/1 and #/algebra/20/2.
+  if (/^\d+$/.test(subjectId)) [subjectId, type, number] = ['stereo', subjectId, type]
+  if (/^\d+$/.test(type)) {
+    ;[type, number, id, methodNumber] = ['sheets', subjectId === 'stereo' ? '18' : '8', type, number]
+  }
+  const subject = subjects.get(subjectId)
+  const collection = collections.get(`${subjectId}/${type}/${number}`)
+  const variants = collection?.variants
+  const variant = variants?.has(id) ? id : variants?.keys().next().value
+  if (variant) [id, methodNumber] = [`${variant}/${methodNumber}`, testMethod]
+  const problem = collection?.problems.get(id)
+  return { subjectId, subject, collection, variant, problem, method: methodNumber === '2' ? 1 : 0 }
+}

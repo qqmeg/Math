@@ -4,13 +4,7 @@ const dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),unit=a=>mul(a,1/Math.sqrt(dot(a,a
 const at=(a,b,k=.5)=>add(a,mul(sub(b,a),k))
 const foot=(a,b,c)=>at(b,c,dot(sub(a,b),sub(c,b))/dot(sub(c,b),sub(c,b)))
 const cross=([a,b,c],[x,y,z])=>[b*z-c*y,c*x-a*z,a*y-b*x]
-const ink='#d2dce3',muted='#809099',orange='#f2ac6c',green='var(--green)'
-const catalog=new Map()
-function register(problem){
- problem.section=problem.scene?'stereo':'algebra'
- problem.path=`${problem.section}/${problem.id}`
- catalog.set(problem.path,problem)
-}
+const ink='#d2dce3',muted='#809099',orange='var(--construction,#f2ac6c)',green='var(--green)'
 let scene,step=0,visible=true,az,el,focusLine=''
 // A construction layer contains filled polygons, solid and dashed chains, then labels.
 const layer=(fill='',solid='',dash='',labels='',right='',angles=[])=>({fill,solid,dash,labels,right,angles})
@@ -148,10 +142,10 @@ function render(flat,preview){
   return dist(q,at(a,b,Math.min(1,Math.max(k,0))))
  }
  const {groups,lengths,ratio}=scene.annotations?.(step,flat,visible)??{groups:[],lengths:{}}
- const colorMark='#eac392'
+ const colorMark='var(--measure,#eac392)'
  function markLine(a,b,width=1.6,hidden=false){
   path([a,b],hidden?'#30383e':'#191f23',width+1.8)
-  path([a,b],hidden?'#998d7f':colorMark,hidden?width*.85:width)
+  path([a,b],hidden?'var(--hidden-measure,#998d7f)':colorMark,hidden?width*.85:width)
  }
  if(marks)for(const [index,group] of groups.entries()){
   if(!group)continue

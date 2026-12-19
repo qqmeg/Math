@@ -12,6 +12,7 @@ function highlight(line){
  draw()
 }
 function flip(){const flat=$('.board').classList.toggle('flat');$('#switch').textContent=flat?'3D-модель':'Плоский вид';draw()}
+let stepRestrictions=[]
 function select(i){
  const top=window.scrollY
  step=i;visible=true;focusLine=''
@@ -20,6 +21,7 @@ function select(i){
  $('#status').textContent=`Шаг ${i+1} из ${articles.length}`
  $$('#steps button').forEach((b,j)=>b.setAttribute('aria-pressed',i===j))
  if(scene)showConstruction(i)
+  else $('#restrictions').innerHTML=stepRestrictions[i]
  if(window.scrollY!==top)window.scrollTo({top,behavior:'instant'})
 }
 function showConstruction(i){
@@ -61,16 +63,35 @@ view.onkeydown=e=>{
  render(false)
 }
 const macros={
+ '\\pos':String.raw`\overset{\phantom{>0}}{\htmlClass{positive}{#1}}`,
+ '\\disc':String.raw`\overset{\phantom{D<0}}{\htmlClass{positive discriminant}{#1}}`,
+ '\\zero':String.raw`\overset{\phantom{=0}}{\htmlClass{positive zero}{#1}}`,
  '\\deduce':String.raw`\left.\begin{aligned}#1\end{aligned}\right\}\overset{#2}{\Longrightarrow}\ #3`,
  '\\threeperp':String.raw`\perp\!\perp\!\perp`
 }
-const math=(s,displayMode=false)=>katex.renderToString(s,{displayMode,strict:false,macros})
+const math=(s,displayMode=false)=>katex.renderToString(s,{displayMode,strict:false,macros,trust:ctx=>ctx.command==='\\htmlClass'})
 const inline=s=>s.replace(/\$([^$]+)\$/g,(_,formula)=>math(formula))
-function parseSteps(source){
+function parseSteps(source,{inlineRestrictions=false}={}){
+ const restrictions=[]
  return source.trim().split(/^# /m).slice(1).map(block=>{
   const [title,...lines]=block.trim().split('\n')
   const body=lines.filter(Boolean).map(line=>{
+   if(line.startsWith('~'))return signChart(line.slice(1))
+   if(line.startsWith('&')){
+     const [inequality,...guards]=line.slice(1).split('|')
+     for(const guard of guards){
+       const rendered=math(guard,true)
+       if(!restrictions.includes(rendered))restrictions.push(rendered)
+     }
+     const system=[inequality,...guards].join('\\\\[4pt]&')
+     return `<div class="rational"><strong>М.Р.</strong>${math(`\\left\\{\\begin{aligned}&${system}\\end{aligned}\\right.`,true)}</div>`
+   }
    if(line.startsWith('=\\deduce'))return `<div class="deduction">${math(line.slice(1),true)}</div>`
+   if(line.startsWith('?')){
+     const condition=math(line.slice(1),true)
+     restrictions.push(condition)
+     return inlineRestrictions?`<div class="guard"><strong>Огр.:</strong>${condition}</div>`:''
+   }
    if(line.startsWith('='))return math(line.slice(1),true)
     if(line.startsWith('!')){
      const answer=line.slice(1)
@@ -82,7 +103,7 @@ function parseSteps(source){
    if(line==='@')return '<div class="plot"></div>'
    return `<p>${inline(line)}</p>`
   }).join('')
-  return [inline(title),body]
+  return [inline(title),body,restrictions.join('')]
  })
 }
 function methods(problem,active=-1){
@@ -91,60 +112,101 @@ function methods(problem,active=-1){
   return `<a class="method" ${current} href="#/${problem.path}/${i+1}">Способ ${['I','II','III','IV'][i]||i+1}</a>`
  }).join('')
 }
-const subjects={stereo:'Стереометрия',algebra:'Алгебра'}
-function cover(problem,svg){
+function renderCover(problem,svg){
  if(problem.plot)return graph(svg,problem.plot)
  scene=problem.scene(0)
  ;[az,el]=scene.previewRotation||scene.rotation
  render(false,svg)
 }
-function overview(section){
- const list=$('#catalog')
- list.replaceChildren()
- for(const problem of catalog.values()){
-   if(problem.section!==section)continue
-  const card=document.createElement('div')
-  card.className='card'
-   card.innerHTML=`<a class="open" href="#/${problem.path}/1">
-    <div class="row"><b>№ ${problem.id}</b><small>${problem.source}</small></div>
-    <svg aria-hidden="true"></svg><h2>${problem.title}</h2>
-   </a><div class="links">${methods(problem)}</div>`
-  list.append(card)
-   cover(problem,card.querySelector('svg'))
- }
-}
-let currentProblem
-function route(){
- let [,section,id,variant]=location.hash.split('/')
- if(catalog.has(`stereo/${section}`))[section,id,variant]=['stereo',section,id]
- const subject=Object.hasOwn(subjects,section)?subjects[section]:null
- const problem=catalog.get(`${section}/${id}`)
- const sameProblem=problem&&problem===currentProblem
- currentProblem=problem
- $('#home').hidden=!!subject
- $('#listing').hidden=!subject||!!problem
- $('#solution').hidden=!problem
- document.body.classList.toggle('algebra',section==='algebra')
- if(!problem){
-  document.title=subject?`${subject} · Обзор задач`:'Обзор задач · Математика'
-  document.body.classList.remove('blue')
-  if(subject){
-   $('#listing h1').textContent=subject
-   overview(section)
-  }else{
-   cover(catalog.get('stereo/20'),$('.subjects a:first-child svg'))
-   cover(catalog.get('algebra/18'),$('.subjects a:last-child svg'))
+
+function renderHome() {
+  document.title = 'Обзор задач · Математика'
+  for (const [subjectId, subject] of subjects) {
+    const [type, number, id] = subject.cover.split('/')
+    const collection = collections.get(`${subjectId}/${type}/${number}`)
+    renderCover(collection.problems.get(id), $(`.subjects a[href="#/${subjectId}"] svg`))
   }
- }else{
-  const method=problem.solutions[variant-1]?variant-1:0
-  const title=`№ ${id}. ${problem.title}`
-  document.title=`${title} · ${subject}`
-  $('#solution .back').href=`#/${section}`
-  $('#solution .back').textContent=`← ${subject}`
-  document.body.classList.toggle('blue',method===1)
+}
+
+function renderSubject({ subjectId, subject }) {
+  document.title = `${subject.title} · Обзор задач`
+  $('#subject h1').textContent = subject.title
+  const groups = $('#collections')
+  groups.replaceChildren()
+  for (const type of subject.groups) {
+    const group = document.createElement('section')
+    const heading = document.createElement('h2')
+    heading.textContent = collectionTypes[type].heading
+    group.append(heading)
+    const list = document.createElement('ul')
+    const entries = [...collections.values()]
+      .filter(item => item.subject === subjectId && item.type === type)
+      .sort((a, b) => a.number - b.number)
+    for (const item of entries) {
+      const row = document.createElement('li')
+      row.innerHTML = `<a href="#/${item.path}">
+        <span>${item.label}</span><span>${item.title}</span><span aria-hidden="true">→</span>
+      </a>`
+      list.append(row)
+    }
+    if (entries.length) group.append(list)
+    else group.insertAdjacentHTML('beforeend', '<p>Пока нет разборов.</p>')
+    groups.append(group)
+  }
+}
+
+function setBackLink(page, path, title) {
+  const link = $(`#${page} .back`)
+  link.href = `#/${path}`
+  link.textContent = `← ${title}`
+}
+
+function downloadLink(collection,method,label,problem) {
+  const file = presentationPath(collection,method,problem)
+  return `<a class="download" download target="_blank" rel="noopener" href="${file}">${label} ↓</a>`
+}
+
+function renderCollection({ subjectId, subject, collection, variant }) {
+  document.title = `${collection.label} · ${subject.title}`
+  setBackLink('listing', subjectId, subject.title)
+  const downloadable = presentationCollections.has(collection.path)
+  $('#downloads').innerHTML = !downloadable || subjectId === 'stereo' ? '' :
+    `Скачать презентацию${variant ? ` (вариант ${variant})` : ''} ` +
+    ['I','II'].map((label,method) => downloadLink(collection,method,`Способ ${label}`,{variant})).join('')
+  $('#listing h1').textContent = `${collection.label}. ${collection.title}`
+  $('#variants').innerHTML = [...collection.variants].map(([number,path]) =>
+    `<a href="#/${path}" ${number===variant?'aria-current="page"':''}>Вариант ${number}</a>`
+  ).join('')
+  const list = $('#catalog')
+  list.replaceChildren()
+  const problems = [...collection.problems.values()].sort((a,b) => a.id.localeCompare(b.id, 'ru', { numeric: true }))
+  for (const problem of problems) {
+    if (problem.variant !== variant) continue
+    const card = document.createElement('div')
+    card.className = 'card'
+    card.innerHTML = `<a class="open" href="#/${problem.path}/1">
+      <div class="row"><b>№ ${problem.id}</b><small>${problem.source}</small></div>
+      <svg aria-hidden="true"></svg><h2>${problem.title}</h2>
+    </a><div class="links">${methods(problem)}</div>`
+    if (downloadable && subjectId === 'stereo') {
+      card.insertAdjacentHTML('beforeend', `<div class="task-downloads">Скачать презентацию
+        ${downloadLink(collection,0,'I',problem)} ${downloadLink(collection,1,'II',problem)}</div>`)
+    }
+    list.append(card)
+    renderCover(problem, card.querySelector('svg'))
+  }
+}
+
+function renderSolution({ subject, collection, problem, method }, initialStep) {
+  const title = `№ ${problem.id}. ${problem.title}`
+  const work = problem.variant ? `${collection.label} · Вариант ${problem.variant}` : collection.label
+  document.title = `${title} · ${work} · ${subject.title}`
+  setBackLink('solution', collection.variants.get(problem.variant) || collection.path, work)
+  $('#solution-downloads').innerHTML = presentationCollections.has(collection.path)
+    ? downloadLink(collection,method,problem.variant ? `Скачать вариант ${problem.variant}` : 'Скачать презентацию',problem) : ''
   $('#solution h1').textContent=title
   $('#source').textContent=problem.source
-  $('nav').innerHTML=methods(problem,method)
+  $('#solution nav').innerHTML=methods(problem,method)
   const data=parseSteps(problem.solutions[method])
   scene=problem.scene?.(method)
   if(scene){
@@ -153,18 +215,33 @@ function route(){
    ;[az,el]=scene.rotation
   }else{
    $('#equation').innerHTML=inline(problem.question)
-   $('#domain').innerHTML=math(problem.domain,true)
-   data.unshift(...parseSteps(problem.first))
+   stepRestrictions=data.map(([, , restrictions])=>restrictions)
   }
   const control=scene?'<button onclick="toggle()">Скрыть</button>':''
   $('.proofs').innerHTML=data.map(([heading,body],i)=>`<article hidden id="s${i}"><div class="row"><h2><b>${String(i+1).padStart(2,'0')}</b>${heading}</h2>${control}</div>${body}</article>`).join('')
-  for(const plot of $$('.plot'))showGraph(plot,problem.plot)
+  for(const plot of $$('.proofs .plot'))showGraph(plot,problem.plot)
   $('#steps').innerHTML=data.map((_,i)=>`<button aria-label="Шаг ${i+1}" onclick="select(${i})">${i+1}</button>`).join(' ')
   $('.board').classList.remove('flat')
   $('#switch').textContent='Плоский вид'
-  select(sameProblem?Math.min(step,data.length-1):0)
- }
- scrollTo(0,0)
+  select(Math.min(initialStep,data.length-1))
+}
+
+let currentProblem
+function route() {
+  const page = resolvePage(location.hash)
+  const { subjectId, subject, collection, problem, method } = page
+  const initialStep = problem && problem === currentProblem ? step : 0
+  currentProblem = problem
+  const active = problem ? 'solution' : collection ? 'listing' : subject ? 'subject' : 'home'
+  for (const section of $$('main > section')) section.hidden = section.id !== active
+  document.body.classList.toggle('algebra', subjectId === 'algebra')
+  document.body.classList.toggle('blue', !!problem && method === 1)
+
+  if (problem) renderSolution(page, initialStep)
+  else if (collection) renderCollection(page)
+  else if (subject) renderSubject(page)
+  else renderHome()
+  scrollTo(0, 0)
 }
 window.onresize=()=>{if(!$('#solution').hidden)draw()}
 window.onhashchange=route

@@ -10,25 +10,31 @@
 <body>
 <main>
 <section id="home">
-<header><strong>Обзор задач</strong></header>
+<header><h1>Обзор задач</h1></header>
 <div class="grid subjects">
 <a class="card" href="#/stereo"><svg aria-hidden="true"></svg><h2>Стереометрия</h2></a>
 <a class="card" href="#/algebra"><svg aria-hidden="true"></svg><h2>Алгебра</h2></a>
 </div>
 </section>
-<section id="listing" hidden>
+<section id="subject" hidden>
 <header><a class="back" href="#/">← Обзор задач</a></header>
 <h1></h1>
+<div id="collections"></div>
+</section>
+<section id="listing" hidden>
+<header><a class="back" href="#/"></a><div id="downloads"></div></header>
+<h1></h1>
+<nav id="variants" aria-label="Варианты работы"></nav>
 <div id="catalog" class="grid"></div>
 </section>
 <section id="solution" hidden>
-<header><a class="back" href="#/">← Обзор задач</a><nav aria-label="Способы решения"></nav></header>
+<header><a class="back" href="#/">← Обзор задач</a><nav aria-label="Способы решения"></nav><div id="solution-downloads"></div></header>
 <h1></h1><small id="source"></small>
 <details open><summary>Условие задачи</summary><div id="condition"></div></details>
 <div class="board">
 <div id="given">
 <div><strong>Условие задачи</strong><div id="equation"></div></div>
-<div><strong>ОДЗ</strong><div id="domain"></div></div>
+<div><strong>Ограничения</strong><div id="restrictions" aria-live="polite"></div></div>
 </div>
 <div class="panels">
 <div class="panel">
@@ -50,14 +56,22 @@
 </section>
 </main>
 <script src="vendor/katex/katex.min.js"></script>
+<script src="catalog.js"></script>
 <script src="geometry.js"></script>
-<script src="stereometry/20.js"></script>
-<script src="stereometry/21.js"></script>
 <script src="algebra.js"></script>
-<script src="algebra/17.js"></script>
-<script src="algebra/18.js"></script>
-<script src="algebra/19.js"></script>
-<script src="algebra/20.js"></script>
+<script src="stereometry/sheets/18/20.js"></script>
+<script src="stereometry/sheets/18/21.js"></script>
+<script src="algebra/sheets/8/17.js"></script>
+<script src="algebra/sheets/8/18.js"></script>
+<script src="algebra/sheets/8/19.js"></script>
+<script src="algebra/sheets/8/20.js"></script>
+<script src="algebra/sheets/8/21.js"></script>
+<script src="algebra/sheets/8/22.js"></script>
+<script src="algebra/sheets/8/23.js"></script>
+<script src="algebra/sheets/8/24.js"></script>
+<script src="algebra/sheets/8/25.js"></script>
+<script src="algebra/tests/5/3.js"></script>
+<script src="algebra/tests/5/4.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
