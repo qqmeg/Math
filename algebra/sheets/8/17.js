@@ -1,5 +1,5 @@
 {
-  const answer = String.raw`!\begin{array}{c|l}a&x\\\hline a\le0\ \text{или}\ a=1&\varnothing\\\hdashline 0<a\le3,\ a\ne1&-a-3\\\hdashline a>3&-a-3,\ a\end{array}`
+  const answer = String.raw`!\begin{array}{c|l}a&x\\\hline a\le0\ \text{или}\ a=1&\varnothing\\\hdashline a\in(0;3],\ a\ne1&-a-3\\\hdashline a>3&-a-3,\ a\end{array}`
   algebraSheet8({
     id: '17',
     title: 'Равенство логарифмов',

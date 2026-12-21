@@ -71,7 +71,7 @@
 =\log_{\frac12-x}\left(x+\frac38\right)^2\le1.
 # Рационализация и выделение квадрата
 =1=\log_{\frac12-x}\left(\frac12-x\right).
-&\dfrac{(x+\frac38)^2-(\frac12-x)}{\frac12-x-1}\le0|x>-\frac38|x<\frac12
+&\dfrac{(x+\frac38)^2-(\frac12-x)}{\frac12-x-1}\le0|x\in(-\tfrac38;\tfrac12)
 =x>-\frac38\implies -x-\frac12<-\frac18<0.
 Умножаем на отрицательный знаменатель:
 =\left(x+\frac38\right)^2\ge\frac12-x
@@ -88,7 +88,7 @@
 Знак при умножении сохраняется:
 =2\le\log_{x+\frac38}\left(\frac12-x\right).
 =2=\log_{x+\frac38}\left(x+\frac38\right)^2.
-&\dfrac{\frac12-x-(x+\frac38)^2}{x+\frac38-1}\ge0|-\frac38<x<\frac12
+&\dfrac{\frac12-x-(x+\frac38)^2}{x+\frac38-1}\ge0|x\in(-\tfrac38;\tfrac12)
 =x<\frac12\implies x+\frac38-1<-\frac18<0.
 Теперь знак меняется:
 =\frac12-x\le\left(x+\frac38\right)^2.
@@ -127,7 +127,7 @@
 =2x^3+2x^2-12x=2x(x+3)(x-2).
 =\pos{2}x(x+3)(x-2)^2(x-3)\le0.
 ~+<= -3 0 *2 3
-=x\le-3\quad\text{или}\quad0\le x\le3.`,
+=x\in(-\infty;-3]\cup[0;3].`,
     tex`# Сравнение основания с единицей
 =x^2-5x+7=(x-\tfrac52)^2+\tfrac34>0.
 =x^2-5x+7-1=(x-2)(x-3).
@@ -144,7 +144,7 @@
 При $x>2$ разность показателей положительна:
 =2x(x+3)(x-2)>0.
 Степень с большим показателем меньше только при основании между $0$ и $1$:
-=0<x^2-5x+7<1\iff 2<x<3.
+=x^2-5x+7\in(0;1)\iff x\in(2;3).
 При $x=3$ получаем равенство.`,
     tex`=x=2,\ 3:\quad x^2-5x+7=1\implies 1=1.
 Обе точки входят в ответ.
@@ -202,7 +202,7 @@
 =\log_3(3x^2+2x)<-1\iff 3x^2+2x<\frac13
 =\iff(3x+1)^2<2.
 ~+< \frac{-1-\sqrt2}3 \frac{-1+\sqrt2}3
-=\frac{-1-\sqrt2}3<x<0.`,
+=x\in(\tfrac{-1-\sqrt2}3;0).`,
     tex`=3+\frac2x=\frac{3x^2+2x}{x^2}.
 При $x\ne0$ оба аргумента одного знака:
 =x(3x+2)>0.
@@ -282,7 +282,7 @@
 =\log_{2x}(x+2)<\sin^2 2+\cos^2 2=1.
 =2x>1\iff2x-1>0.
 ~+> \frac12
-=0<x<\tfrac12:\quad 0<2x<1<x+2.
+=x\in(0;\tfrac12):\quad 2x\in(0;1),\quad x+2>1.
 Логарифм отрицателен — подходит весь интервал.
 При $x>\frac12$ логарифм возрастает:
 =x+2<2x\iff x>2.`,

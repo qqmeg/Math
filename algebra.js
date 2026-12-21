@@ -140,7 +140,49 @@ function graph(svg, plot, level = plot.level) {
   }
   svg.innerHTML = out
 }
+// Compare the same quadratic at several parameter values on one set of axes.
+function rootDiagram({ bounds, interval, examples, axis = 'x', description }) {
+  const [left, right, bottom, top] = bounds
+  const [start, end = right] = interval
+  const X = x => 12 + 398 * (x - left) / (right - left)
+  const Y = y => 210 - 166 * (y - bottom) / (top - bottom)
+  const colors = ['#b2c1ca', 'var(--green)', 'var(--ink)']
+  const dashes = ['6 4', 'none', '2 4']
+  let svg = `<svg viewBox="0 0 430 232" role="img" aria-label="${description}">
+    <rect x="${X(start)}" y="40" width="${X(end) - X(start)}" height="174" fill="var(--green)" opacity=".09"/>
+    <path d="M8 ${Y(0)}H418l-7-4m7 4-7 4 M${X(0)} 40V214" fill="none" stroke="#84939b"/>
+    <text x="414" y="${Y(0) + 22}" fill="var(--ink)">${axis}</text>`
+
+  for (const x of interval) {
+    svg += `<path d="M${X(x)} 40V214" stroke="var(--green)" stroke-dasharray="4 4"/>
+      <text x="${X(x)}" y="229" text-anchor="middle" fill="var(--green)">${x}</text>`
+  }
+
+  for (const [i, [a, b, c, d]] of examples.entries()) {
+    // b*x² + c*x + d, with b > 0. Clip each parabola at the top of the plot.
+    const h = -c / (2 * b)
+    const k = d - b * h * h
+    const span = Math.sqrt((top - k) / b)
+    const stroke = `stroke="${colors[i]}" stroke-width="2.4" stroke-dasharray="${dashes[i]}"`
+    const offset = 14 + i * 139
+    svg += `<path d="M${offset} 18h32" ${stroke}/>
+      <text x="${offset + 39}" y="24" fill="${colors[i]}">a = ${String(a).replace('.', ',')}</text>
+      <path d="M${X(h - span)} ${Y(top)} Q${X(h)} ${Y(2 * k - top)} ${X(h + span)} ${Y(top)}" fill="none" ${stroke}/>`
+    const radius = Math.sqrt(-k / b)
+    for (const x of new Set([h - radius, h + radius])) {
+      if (x >= left && x <= right) {
+        svg += `<circle cx="${X(x)}" cy="${Y(0)}" r="4" fill="${colors[i]}" stroke="#191f23"/>`
+      }
+    }
+  }
+  return svg + '</svg>'
+}
+
 function showGraph(container, plot) {
+  if (container.hasAttribute('data-roots')) {
+    container.innerHTML = rootDiagram(plot.roots)
+    return
+  }
   container.innerHTML = `<svg role="img" aria-label="${plot.description}"></svg>`
   const svg = container.firstElementChild
   if (!plot.slider) return graph(svg, plot)

@@ -109,12 +109,16 @@ async function run() {
       throw error
     })
     await page.goto(site)
-    const decks = await page.evaluate(() => {
+    const decks = await page.evaluate(selected => {
       const sort = new Intl.Collator('ru', { numeric: true })
-      return [...presentationCollections].flatMap(key =>
-        [0, 1].flatMap(method => {
-          const collection = collections.get(key)
-          const title = `${collection.label}. ${collection.title} · Способ ${method ? 'II' : 'I'}`
+      const keys = selected.length ? selected : [...presentationCollections]
+      return keys.flatMap(key => {
+        if (!presentationCollections.has(key)) throw Error(`Неизвестная работа: ${key}`)
+        const collection = collections.get(key)
+        const methods = collection.methodCount === 1 ? [0] : [0, 1]
+        return methods.flatMap(method => {
+          const suffix = methods.length === 1 ? '' : ` · Способ ${method ? 'II' : 'I'}`
+          const title = `${collection.label}. ${collection.title}${suffix}`
           const tasks = [...collection.problems.values()]
             .sort((a, b) => sort.compare(a.path, b.path))
             .map(problem => {
@@ -128,8 +132,9 @@ async function run() {
                   problem.scene?.(method),
                   problem.plot
                 ],
-                (_, v) => typeof v === 'function' ? v.toString() : v)
-          let plotMarkup = ''
+                (_, v) => typeof v === 'function' ? v.toString() : v
+              )
+              let plotMarkup = ''
               if (solution.includes('\n@')) {
                 const preview = document.createElement('div')
                 showGraph(preview, problem.plot)
@@ -166,8 +171,8 @@ async function run() {
             }))
           return { file: presentationPath(collection, method), title, method, tasks }
         })
-      )
-    })
+      })
+    }, process.argv.slice(2).filter(arg => arg !== '--force'))
     for (const deck of decks) if (deck.tasks.length) await updateDeck(browser, deck)
   } finally {
     await browser.close()

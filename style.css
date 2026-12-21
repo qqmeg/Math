@@ -445,7 +445,10 @@ a {
   background: var(--soft);
   border-color: var(--green);
 }
-#downloads a:last-child,
+#solution nav:empty {
+  display: none;
+}
+#downloads a:last-child:not(:only-child),
 .task-downloads a:last-child {
   color: #a2c8f8;
 }

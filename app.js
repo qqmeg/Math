@@ -131,6 +131,7 @@ function parseSteps(source, { inlineRestrictions = false } = {}) {
             return `<div class="answer">Ответ <div>${math(formula)}</div></div>`
           }
           if (line === '@') return '<div class="plot"></div>'
+          if (line === '@roots') return '<div class="plot" data-roots></div>'
           return `<p>${inline(line)}</p>`
         })
         .join('')
@@ -138,6 +139,9 @@ function parseSteps(source, { inlineRestrictions = false } = {}) {
     })
 }
 function methods(problem, active = -1) {
+  if (problem.solutions.length === 1) {
+    return active < 0 ? `<a class="method" href="#/${problem.path}/1">Решение</a>` : ''
+  }
   return problem.solutions
     .map((_, i) => {
       const current = i === active ? 'aria-current="page"' : ''
@@ -203,13 +207,17 @@ function renderCollection({ subjectId, subject, collection, variant }) {
   document.title = `${collection.label} · ${subject.title}`
   setBackLink('listing', subjectId, subject.title)
   const downloadable = presentationCollections.has(collection.path)
-  $('#downloads').innerHTML =
-    !downloadable || subjectId === 'stereo'
-      ? ''
-      : `Скачать презентацию${variant ? ` (вариант ${variant})` : ''} ` +
-        ['I', 'II']
-          .map((label, method) => downloadLink(collection, method, `Способ ${label}`, { variant }))
-          .join('')
+  const downloads = $('#downloads')
+  if (!downloadable || subjectId === 'stereo') {
+    downloads.innerHTML = ''
+  } else if (collection.methodCount === 1) {
+    downloads.innerHTML = downloadLink(collection, 0, 'Скачать презентацию', { variant })
+  } else {
+    downloads.innerHTML = `Скачать презентацию${variant ? ` (вариант ${variant})` : ''} ` +
+      ['I', 'II']
+        .map((label, method) => downloadLink(collection, method, `Способ ${label}`, { variant }))
+        .join('')
+  }
   $('#listing h1').textContent = `${collection.label}. ${collection.title}`
   $('#variants').innerHTML = [...collection.variants]
     .map(

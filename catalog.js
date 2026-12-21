@@ -10,7 +10,7 @@ const collectionTypes = {
 }
 
 const collections = new Map()
-const presentationCollections = new Set(['algebra/tests/5', 'stereo/sheets/18', 'algebra/sheets/8'])
+const presentationCollections = new Set(['algebra/tests/5', 'stereo/sheets/18', 'algebra/sheets/7', 'algebra/sheets/8'])
 
 function presentationPath({ subject, type, number }, method, { variant, id } = {}) {
   const name = subject === 'stereo' ? 'stereometry' : subject
@@ -21,7 +21,7 @@ function presentationPath({ subject, type, number }, method, { variant, id } = {
   return `presentations/${method + 1} approach/${folder}/${name}-${work}${task}.pdf`
 }
 
-function defineCollection(subject, type, number, title) {
+function defineCollection(subject, type, number, title, methodCount = 2) {
   const path = `${subject}/${type}/${number}`
   if (!subjects.get(subject)?.groups.includes(type) || collections.has(path)) {
     throw new Error(`Проверьте раздел и номер работы: ${path}`)
@@ -29,13 +29,15 @@ function defineCollection(subject, type, number, title) {
   const label = `${collectionTypes[type].label} № ${number}`
   const problems = new Map()
   const variants = new Map()
-  collections.set(path, { subject, type, number, title, label, path, problems, variants })
+  collections.set(path, { subject, type, number, title, label, path, problems, variants, methodCount })
 
   return function addProblem(problem, variant) {
     const id = String(problem.id)
     const key = variant ? `${variant}/${id}` : id
     if (problems.has(key)) throw new Error(`${label}: повтор задачи № ${key}`)
-    if (problem.solutions.length !== 2) throw new Error(`${label}, № ${id}: нужны два способа решения`)
+    if (problem.solutions.length !== methodCount) {
+      throw new Error(`${label}, № ${id}: ожидаемое число способов — ${methodCount}`)
+    }
     if (variant) variants.set(String(variant), `${path}/${variant}`)
     problems.set(key, { ...problem, id, variant: variant && String(variant), path: `${path}/${key}` })
   }
@@ -47,6 +49,7 @@ const stereoSheet18 = defineCollection(
   18,
   'Теорема о площади ортогональной проекции фигуры на плоскость'
 )
+const algebraSheet7 = defineCollection('algebra', 'sheets', 7, 'Логарифмические параметры-1', 1)
 const algebraSheet8 = defineCollection('algebra', 'sheets', 8, 'Логарифмические параметры-2')
 const algebraTest5 = defineCollection(
   'algebra',
@@ -68,5 +71,6 @@ function resolvePage(hash) {
   const variant = variants?.has(id) ? id : variants?.keys().next().value
   if (variant) [id, methodNumber] = [`${variant}/${methodNumber}`, testMethod]
   const problem = collection?.problems.get(id)
-  return { subjectId, subject, collection, variant, problem, method: methodNumber === '2' ? 1 : 0 }
+  const method = methodNumber === '2' && collection?.methodCount === 2 ? 1 : 0
+  return { subjectId, subject, collection, variant, problem, method }
 }
