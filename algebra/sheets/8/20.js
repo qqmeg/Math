@@ -15,6 +15,9 @@ $|a+2x-16|+|a-2x+9|=|2a-7|$.`,
       vertex: [4, 16],
       factor: -1,
       level: 9,
+      excluded: x => x < 2 || x >= 9,
+      region: { bands: [[-Infinity, 2], [9, Infinity]] },
+      exclusion: 'При $a=9$: $x<2$ вне условия, $x\\ge9$ вне ОДЗ',
       both: true,
       guides: [2, 4, 9],
       points: [
@@ -32,7 +35,8 @@ $|a+2x-16|+|a-2x+9|=|2a-7|$.`,
 =(a+2x-16)(a-2x+9)\ge0
 =\iff\left(x-8+\frac a2\right)\left(x-\frac{a+9}2\right)\le0.
 Обозначим меньший из корней $8-\frac a2$ и $\frac{a+9}2$ через $x_1$, больший — через $x_2$.
-~+<= x_1 x_2
+Схема при $a=1$:
+~+<= :0 x_1 x_2
 Значит, $x\in[x_1,x_2]$. При $a=\frac72$ корни совпадают:
 ~+<= *\frac{25}4
 # Убывающий логарифм: $a\in(0;10)$

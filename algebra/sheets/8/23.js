@@ -27,9 +27,12 @@ $\displaystyle\begin{cases}y=3x^2,\\\lg(1+x)=\lg(\frac13-\frac ya)\end{cases}$
         ],
         'При a = 9 обе точки пересечения лежат вне x > −1'
       ),
+      excluded: (x, y) => x <= -1 || y >= 3,
+      region: { bands: [[-Infinity, -1]], above: 3 },
       roots: {
         bounds: [-3.3, .45, -2, 4],
         interval: [-1],
+        excludedLeft: true,
         examples: [8, 9, 10].map(a => [a, 3, a, 2 * a / 3]),
         description: 'При a = 8, 9 и 10 правый корень соответственно левее −1, равен −1 и правее −1'
       }

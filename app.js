@@ -16,6 +16,15 @@ function flip() {
   const flat = $('.board').classList.toggle('flat'); $('#switch').textContent = flat ? '3D-модель' : 'Плоский вид'; draw()
 }
 let stepRestrictions = []
+document.addEventListener('keydown', e => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return
+  if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return
+  if ($('#solution')?.hidden !== false || e.target.isContentEditable || e.target.closest?.('input, textarea, select, #view')) return
+  e.preventDefault()
+  const next = step + (e.key === 'ArrowLeft' ? -1 : 1)
+  if (next >= 0 && next < $('#steps').childElementCount) select(next)
+})
+
 function select(i) {
   const top = window.scrollY
   step = i; visible = true; focusLine = ''
@@ -139,9 +148,7 @@ function parseSteps(source, { inlineRestrictions = false } = {}) {
     })
 }
 function methods(problem, active = -1) {
-  if (problem.solutions.length === 1) {
-    return active < 0 ? `<a class="method" href="#/${problem.path}/1">Решение</a>` : ''
-  }
+  if (problem.solutions.length === 1) return ''
   return problem.solutions
     .map((_, i) => {
       const current = i === active ? 'aria-current="page"' : ''
@@ -220,6 +227,7 @@ function renderCollection({ subjectId, subject, collection, variant }) {
   }
   $('#listing h1').textContent = `${collection.label}. ${collection.title}`
   $('#variants').innerHTML = [...collection.variants]
+    .sort(([a], [b]) => Number(a) - Number(b))
     .map(
       ([number, path]) =>
         `<a href="#/${path}" ${number === variant ? 'aria-current="page"' : ''}>Вариант ${number}</a>`
@@ -232,12 +240,19 @@ function renderCollection({ subjectId, subject, collection, variant }) {
   )
   for (const problem of problems) {
     if (problem.variant !== variant) continue
-    const card = document.createElement('div')
+    const single = problem.solutions.length === 1
+    const card = document.createElement(single ? 'a' : 'div')
     card.className = 'card'
-    card.innerHTML = `<a class="open" href="#/${problem.path}/1">
-      <div class="row"><b>№ ${problem.id}</b><small>${problem.source}</small></div>
-      <svg aria-hidden="true"></svg><h2>${problem.title}</h2>
-    </a><div class="links">${methods(problem)}</div>`
+    const href = `#/${problem.path}/1`
+    const content = `
+      <div class="row"><b>№ ${problem.id}${problem.starred ? '*' : ''}</b><small>${problem.source}</small></div>
+      <svg aria-hidden="true"></svg><h2>${problem.title}</h2>`
+    if (single) {
+      card.href = href
+      card.innerHTML = content
+    } else {
+      card.innerHTML = `<a class="open" href="${href}">${content}</a><div class="links">${methods(problem)}</div>`
+    }
     if (downloadable && subjectId === 'stereo') {
       card.insertAdjacentHTML(
         'beforeend',
@@ -251,7 +266,7 @@ function renderCollection({ subjectId, subject, collection, variant }) {
 }
 
 function renderSolution({ subject, collection, problem, method }, initialStep) {
-  const title = `№ ${problem.id}. ${problem.title}`
+  const title = `№ ${problem.id}${problem.starred ? '*' : ''}. ${problem.title}`
   const work = problem.variant ? `${collection.label} · Вариант ${problem.variant}` : collection.label
   document.title = `${title} · ${work} · ${subject.title}`
   setBackLink('solution', collection.variants.get(problem.variant) || collection.path, work)

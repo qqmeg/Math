@@ -1,27 +1,29 @@
 // A problem number is unique only within its sheet or independent work.
 const subjects = new Map([
   ['stereo', { title: 'Стереометрия', groups: ['sheets'], cover: 'sheets/18/20' }],
-  ['algebra', { title: 'Алгебра', groups: ['sheets', 'tests'], cover: 'sheets/8/18' }]
+  ['algebra', { title: 'Алгебра', groups: ['sheets', 'tests', 'exams'], cover: 'sheets/8/18' }]
 ])
 
 const collectionTypes = {
   sheets: { heading: 'Листки', label: 'Листок' },
-  tests: { heading: 'Самостоятельные работы', label: 'С. р.' }
+  tests: { heading: 'Самостоятельные работы', label: 'С. р.' },
+  exams: { heading: 'Контрольные работы', label: 'К. р.' }
 }
 
 const collections = new Map()
-const presentationCollections = new Set(['algebra/tests/5', 'stereo/sheets/18', 'algebra/sheets/7', 'algebra/sheets/8'])
+const presentationCollections = new Set(['algebra/tests/5', 'algebra/exams/7', 'stereo/sheets/18', 'algebra/sheets/7', 'algebra/sheets/8'])
 
 function presentationPath({ subject, type, number }, method, { variant, id } = {}) {
   const name = subject === 'stereo' ? 'stereometry' : subject
-  const work = type === 'tests' ? `SR${number}` : number
+  const work = type === 'tests' ? `SR${number}`
+    : type === 'exams' ? `KR${number}` : number
   const task = variant ? `-${variant}`
     : subject === 'stereo' && id ? `-№${id}` : ''
-  const folder = type === 'tests' ? `${name}-${work}` : `${name}-sheet${number}`
+  const folder = type === 'sheets' ? `${name}-sheet${number}` : `${name}-${work}`
   return `presentations/${method + 1} approach/${folder}/${name}-${work}${task}.pdf`
 }
 
-function defineCollection(subject, type, number, title, methodCount = 2) {
+function defineCollection(subject, type, number, title, methodCount = type === 'exams' ? 1 : 2) {
   const path = `${subject}/${type}/${number}`
   if (!subjects.get(subject)?.groups.includes(type) || collections.has(path)) {
     throw new Error(`Проверьте раздел и номер работы: ${path}`)
@@ -51,6 +53,9 @@ const stereoSheet18 = defineCollection(
 )
 const algebraSheet7 = defineCollection('algebra', 'sheets', 7, 'Логарифмические параметры-1', 1)
 const algebraSheet8 = defineCollection('algebra', 'sheets', 8, 'Логарифмические параметры-2')
+const algebraExam7 = defineCollection(
+  'algebra', 'exams', 7, 'Логарифмическая и показательная функции в задачах с параметром'
+)
 const algebraTest5 = defineCollection(
   'algebra',
   'tests',

@@ -16,7 +16,7 @@
 
   const positive = String.raw`При $a\in(0;\frac14)$:
 =x^2-x+a=(x-x_1)(x-x_2)>0.
-~+> x_1 x_2
+~+> :0 x_1 x_2
 При $a=\frac14$:
 =\left(x-\frac12\right)^2>0.
 ~+> *\frac12`
@@ -38,6 +38,9 @@
       factor: -1,
       level: -1,
       slider: [-2.4, .6, .05],
+      excluded: (x, y, primary, a) => x <= a || [-1, 0, 1].includes(x),
+      region: a => ({ bands: [[-Infinity, a]], vertical: [-1, 0, 1] }),
+      exclusion: 'Вне ОДЗ: $x\\le a$ или $x\\in\\{-1;0;1\\}$',
       guides: [-1, 2],
       points: [
         [-1, '(−1; −2)', 0, 21],
@@ -63,12 +66,12 @@ ${roots}
 ${negative}
 $\mathbf{1.}\quad x<-1\implies x^2>1$. Знак сохраняется:
 =x-a>x^2\iff(x-x_1)(x-x_2)<0.
-~+< x_1 x_2
+~+< x_1 :0 x_2
 =(x_1,x_2)\cap(-\infty,-1)
 =\;=\begin{cases}(x_1;-1),&a<-2,\\\varnothing,&a\in[-2;0).\end{cases}
 $\mathbf{2.}\quad x\in(-1;0)\implies x^2\in(0;1)$. Знак меняется:
 =x-a<x^2\iff(x-x_1)(x-x_2)>0.
-~+> x_1 x_2
+~+> x_1 :0 x_2
 Так как $x_2>1$, луч $x>x_2$ не подходит.
 =(-\infty,x_1)\cap(-1,0)
 =\;=\begin{cases}\varnothing,&a\le-2,\\(-1;x_1),&a\in(-2;0).\end{cases}
@@ -96,10 +99,10 @@ ${roots}
 ${negative}
 =\frac{(x-x_1)(x-x_2)}{(x-1)(x+1)}<0.
 =a<-2:\quad a<x_1<-1<0<1<x_2.
-~+< x_1 /-1 /1 x_2
+~+< x_1 /-1 :0 /1 x_2
 =x\in(x_1,-1)\cup(1,x_2).
 =a\in(-2;0):\quad -1<x_1<0<1<x_2.
-~+< /-1 x_1 /1 x_2
+~+< /-1 x_1 :0 /1 x_2
 =x\in(-1,x_1)\cup(1,x_2).
 При $a=-2$ множитель $x+1$ сокращается, но $x=-1$ исключён по ОДЗ:
 =\frac{(x+1)(x-2)}{(x+1)(x-1)}<0.

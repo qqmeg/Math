@@ -31,7 +31,8 @@ $\displaystyle\begin{cases}\dfrac{\lg(x+y+1)}{\lg x}=1,\\(x-a)^2+(y+a-5)(y+a)=0\
         [1, '1', -12, -12, true],
         [6, '6', 12, -12]
       ],
-      'При a = 7/2 корень x = 1 исключён, остаётся x = 6'
+      'При a = 7/2 корень x = 1 исключён, остаётся x = 6',
+      { excluded: x => x <= 0 || x === 1, holes: [0, 1] }
     ),
     solutions: [
       String.raw`${start}

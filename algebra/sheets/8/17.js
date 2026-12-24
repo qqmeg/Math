@@ -11,6 +11,9 @@
       factor: 1,
       axis: true,
       level: 28,
+      excluded: x => x * x <= 12 || 16 - 3 * x <= 0,
+      holes: [-Math.sqrt(12), Math.sqrt(12), 16 / 3],
+      exclusion: 'При $a=4$ вне ОДЗ: $x^2\\le12$ или $3x\\ge16$',
       guides: [-7, 4],
       points: [
         [-7, '−7', 0, -10],

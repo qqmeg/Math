@@ -21,7 +21,7 @@ $\displaystyle\log_{x-2}(x^2-ax+3a-9)=1$
     plot: {
       ...comparison(
         [-.35, 6.4, -2, 10],
-        x => x >= 2 ? x + 2 - 1 / (x - 3) : NaN,
+        x => x + 2 - 1 / (x - 3),
         () => 5,
         [
           [2, '(2; 5)', -30, -12, true],
@@ -29,9 +29,13 @@ $\displaystyle\log_{x-2}(x^2-ax+3a-9)=1$
         ],
         'Уровень a = 5: точка (2; 5) исключена, остаётся (4; 5)'
       ),
+      excluded: (x, y, primary) => primary && x <= 2,
+      region: { bands: [[-Infinity, 2]], vertical: [3] },
+      exclusion: 'Вне ОДЗ: $x\\le2$ или $x=3$',
       roots: {
         bounds: [-.2, 6.2, -2, 4],
         interval: [2],
+        excludedLeft: true,
         examples: [4, 5, 6].map(a => [a, 1, -a - 1, 3 * a - 7]),
         description: 'При a = 4, 5 и 6 левый корень соответственно левее 2, равен 2 и правее 2'
       }
@@ -44,8 +48,8 @@ $\displaystyle\log_{x-2}(x^2-ax+3a-9)=1$
 Ветви вверх, значит, $x_1<3<x_2$.
 @roots
 Правый корень всегда подходит. Левый должен остаться вне луча $x>2$.
-Между корнями $f(x)<0$:
-~+< x_1 x_2
+Между корнями $f(x)<0$. На схеме $a=5$:
+~+< :0 x_1 x_2
 =x_1\le2\iff 2\in[x_1;x_2]\iff f(2)\le0.
 =4-2(a+1)+3a-7\le0
 =\iff a-5\le0.

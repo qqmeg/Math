@@ -578,6 +578,10 @@ nav,
   height: clamp(190px, 27vh, 270px);
   margin: -5px auto 0;
 }
+.graph-scale text {
+  font: 12px system-ui, sans-serif;
+  stroke: none;
+}
 .card h2 {
   font-size: clamp(22px, 2vw, 29px);
   text-wrap: balance;
@@ -839,6 +843,22 @@ nav,
 .plot svg {
   width: 100%;
   display: block;
+}
+.excluded-key {
+  color: #d3a09e;
+  font: 13px/1.5 system-ui, sans-serif;
+  text-align: center;
+  padding: 2px 0 7px;
+}
+.excluded-key::before {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 10px;
+  background: #c57d7b36;
+  border: 1px solid #c57d7b99;
+  vertical-align: middle;
+  margin-right: 7px;
 }
 .plot label {
   display: flex;

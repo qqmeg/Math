@@ -136,9 +136,12 @@ async function run() {
               )
               let plotMarkup = ''
               if (solution.includes('\n@')) {
-                const preview = document.createElement('div')
-                showGraph(preview, problem.plot)
-                plotMarkup = preview.innerHTML
+                for (const kind of new Set(solution.match(/^@(?:roots)?$/gm))) {
+                  const preview = document.createElement('div')
+                  if (kind === '@roots') preview.dataset.roots = ''
+                  showGraph(preview, problem.plot)
+                  plotMarkup += preview.innerHTML
+                }
               }
               return {
                 id: problem.id,
