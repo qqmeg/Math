@@ -6,6 +6,7 @@ async function prepareSlide(path, method) {
   document.body.classList.toggle('blue', method === 1)
   const caption = [problem.variant ? `Вариант ${problem.variant}` : !scene && collection.label]
   if (collection.type === 'exams') caption.unshift(collection.label)
+  if (problem.score) caption.push(`${problem.score} баллов`)
   if (collection.methodCount > 1) caption.push(`Способ ${method ? 'II' : 'I'}`)
   document.body.innerHTML = `<section class="sheet">
     <h1>№ ${problem.id}${problem.starred ? '*' : ''} <small>${caption.filter(Boolean).join(' · ')}</small></h1>

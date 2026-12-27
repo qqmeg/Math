@@ -7,11 +7,11 @@ const subjects = new Map([
 const collectionTypes = {
   sheets: { heading: 'Листки', label: 'Листок' },
   tests: { heading: 'Самостоятельные работы', label: 'С. р.' },
-  exams: { heading: 'Контрольные работы', label: 'К. р.' }
+  exams: { heading: 'Контрольные и экзаменационные работы', label: 'К. р.' }
 }
 
 const collections = new Map()
-const presentationCollections = new Set(['algebra/tests/5', 'algebra/exams/7', 'stereo/sheets/18', 'algebra/sheets/7', 'algebra/sheets/8'])
+const presentationCollections = new Set(['algebra/tests/5', 'algebra/exams/7', 'algebra/exams/8', 'stereo/sheets/18', 'algebra/sheets/7', 'algebra/sheets/8'])
 
 function presentationPath({ subject, type, number }, method, { variant, id } = {}) {
   const name = subject === 'stereo' ? 'stereometry' : subject
@@ -23,12 +23,12 @@ function presentationPath({ subject, type, number }, method, { variant, id } = {
   return `presentations/${method + 1} approach/${folder}/${name}-${work}${task}.pdf`
 }
 
-function defineCollection(subject, type, number, title, methodCount = type === 'exams' ? 1 : 2) {
+function defineCollection(subject, type, number, title, methodCount = type === 'exams' ? 1 : 2,
+  label = `${collectionTypes[type].label} № ${number}`) {
   const path = `${subject}/${type}/${number}`
   if (!subjects.get(subject)?.groups.includes(type) || collections.has(path)) {
     throw new Error(`Проверьте раздел и номер работы: ${path}`)
   }
-  const label = `${collectionTypes[type].label} № ${number}`
   const problems = new Map()
   const variants = new Map()
   collections.set(path, { subject, type, number, title, label, path, problems, variants, methodCount })
@@ -56,6 +56,7 @@ const algebraSheet8 = defineCollection('algebra', 'sheets', 8, 'Логарифм
 const algebraExam7 = defineCollection(
   'algebra', 'exams', 7, 'Логарифмическая и показательная функции в задачах с параметром'
 )
+const algebraExam8 = defineCollection('algebra', 'exams', 8, 'Экзаменационная работа по алгебре', 1, 'Экзамен')
 const algebraTest5 = defineCollection(
   'algebra',
   'tests',

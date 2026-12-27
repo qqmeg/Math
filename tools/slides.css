@@ -38,7 +38,7 @@ body {
   text-align: center;
   margin: 5px auto;
 }
-.question:has(> .katex:only-child) {
+.question:has(> .katex:only-child):not(:has(.mtable)) {
   text-align: center;
   white-space: nowrap;
 }

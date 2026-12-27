@@ -260,7 +260,7 @@ function graph(svg, plot, level = plot.level) {
   }
   for (const y of plot.both ? [level, -level] : [level]) {
     line(left, y, right, y, accent)
-    label(left, y, plot.slider ? 'a' : String(y).replace('-', '−'), accent, 17, y > 0 ? -7 : 17)
+    label(left, y, plot.levelName || (plot.slider ? 'a' : String(y).replace('-', '−')), accent, 17, y > 0 ? -7 : 17)
     const square = (y - k) / factor
     if (square >= 0)
       for (const x of [h - Math.sqrt(square), h + Math.sqrt(square)]) {
